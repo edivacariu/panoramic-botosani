@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tur virtual – Panoramic Botoșani</title>
+<meta name="description" content="Turul virtual al ansamblului Panoramic Botoșani: blocul, curtea interioară, duplexurile și terasele.">
+<meta property="og:image" content="assets/video/poster.jpg">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="icon" type="image/png" href="assets/img/favicon.png"><link rel="apple-touch-icon" href="assets/img/logo-180.png">
+<style>
+.tv{display:grid;grid-template-columns:minmax(0,1fr) 360px;background:var(--char);color:#fff;border-radius:var(--r2);overflow:hidden}
+@media(max-width:1020px){.tv{grid-template-columns:minmax(0,1fr)}}
+.tv video{display:block;width:100%;height:auto;background:#000}
+.chap{padding:18px;border-left:1px solid #34383c;display:flex;flex-direction:column;gap:4px;max-height:100%;overflow:auto}
+@media(max-width:1020px){.chap{border-left:0;border-top:1px solid #34383c}}
+.chap h3{font-size:18px;padding:6px 10px 12px}
+.chap button{all:unset;cursor:pointer;display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;padding:11px 10px;border-radius:10px;font-size:15px;line-height:1.35}
+.chap button span{color:#8f8c86;font-variant-numeric:tabular-nums}
+.chap button:hover{background:var(--char2)}.chap button[aria-current=true]{background:#fff;color:var(--ink)}.chap button[aria-current=true] span{color:var(--mut)}
+.chap button:focus-visible{outline:2px solid var(--wood2)}
+.apPick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+@media(max-width:900px){.apPick{grid-template-columns:minmax(0,1fr)}}
+.share{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.share input{flex:1 1 220px;font:14px Inter,sans-serif;background:#fff;border:1px solid var(--line);color:var(--ink2);border-radius:999px;min-height:48px;padding:0 18px}
+.selwrap label{display:grid;gap:6px;font-size:14px;color:var(--mut)}
+.selwrap select{font:16px Inter,sans-serif;min-height:52px;border-radius:12px;border:1px solid var(--line);background:#fff;padding:0 14px;color:var(--ink)}
+</style>
+</head>
+<body>
+<main>
+  <section class="phead"><div class="wrap">
+    <nav class="crumb" aria-label="Unde ești"><a href="index.html">Acasă</a><span aria-hidden="true">/</span><a href="stancesti.html">Stâncești</a><span aria-hidden="true">/</span><span>Tur virtual</span></nav>
+    <div class="row"><div><h1 style="font-size:clamp(44px,6.4vw,88px)">Tur virtual</h1>
+      <p class="lead">Două minute prin ansamblu, apoi prin camerele fiecărui apartament: blocul, accesul în parcare, curtea interioară, duplexurile și terasele. Selectați un capitol pentru a merge direct la acesta.</p></div></div>
+  </div></section>
+
+  <section id="tur" style="padding-bottom:clamp(56px,7vw,96px)"><div class="wrap">
+    <div class="tv"><div><video id="vid" controls playsinline preload="metadata" poster="assets/video/poster.jpg" aria-label="Turul virtual al ansamblului Panoramic"></video></div>
+      <div class="chap" id="chap"><h3>Capitole</h3></div></div>
+    <p class="note" style="margin-top:12px">Randare animată a proiectului, în proporțiile originale. Imaginile sunt orientative.</p>
+  </div></section>
+
+  <section class="sec white" id="apartament" style="border-top:1px solid var(--line)"><div class="wrap apPick">
+    <div><p class="kicker">Turul unui apartament</p><h2 style="font-size:clamp(30px,3.6vw,48px)">Selectați apartamentul și vizitați încăperile</h2>
+      <p class="lead" style="margin-top:18px">Imaginile încăperilor sunt orientative, realizate cu AI. Linkul de mai jos deschide direct turul apartamentului și poate fi transmis oricui.</p>
+      <div class="selwrap" style="margin-top:28px"><label>Apartament<select id="sel"></select></label></div>
+      <div class="share"><input id="lnk" readonly aria-label="Link direct către turul apartamentului"><button class="btn b-ink" id="cp">Copiere link</button></div>
+      <p class="note" id="cpm" role="status" style="margin-top:8px"></p></div>
+    <div id="apc"></div>
+  </div></section>
+  <section class="sec tight" id="interior" hidden><div class="wrap">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:24px"><div><p class="kicker">Interior</p><h2 style="font-size:clamp(28px,3.4vw,44px)" id="ivt"></h2></div><span class="aitag">Imagini AI, orientative</span></div>
+    <div class="iv"><div class="st" id="ivs"><img id="ivi" alt=""><button class="ibtn nv l" id="ivp" aria-label="Încăperea anterioară"></button><button class="ibtn nv r" id="ivn" aria-label="Încăperea următoare"></button><span class="lbl" id="ivl"></span></div>
+      <div class="sd" id="ivr"></div></div>
+    <p class="note" style="margin-top:12px" id="ivnote"></p>
+  </div></section>
+</main>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+{
+chrome('tur');
+const v=$('#vid');v.src=CONFIG.video;
+const mmss=t=>`${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`;
+$('#chap').insertAdjacentHTML('beforeend',CAPITOLE.map(c=>`<button data-c="${c.id}" aria-current="false"><span>${mmss(c.t)}</span>${esc(c.titlu)}</button>`).join(''));
+const seek=(id,play)=>{const c=CAPITOLE.find(x=>x.id===id);if(!c)return;const go=()=>{v.currentTime=c.t;if(play)v.play().catch(()=>{});};if(v.readyState>=1)go();else v.addEventListener('loadedmetadata',go,{once:true});mark(c.id);};
+const mark=id=>$$('#chap button').forEach(b=>b.setAttribute('aria-current',b.dataset.c===id));
+$('#chap').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(b){seek(b.dataset.c,true);setHash(b.dataset.c);}});
+v.addEventListener('timeupdate',()=>{let cur=CAPITOLE[0];for(const c of CAPITOLE)if(v.currentTime+.3>=c.t)cur=c;mark(cur.id);});
+/* apartament */
+const groups=[['A','Bloc'],['D1','Duplex 1'],['D2','Duplex 2']];
+$('#sel').innerHTML='<option value="">Selectați un apartament</option>'+groups.map(([b,t])=>`<optgroup label="${t}">${apts.filter(a=>a.bloc===b).map(a=>`<option value="${a.id}">${esc(label(a))} · ${nv(a)} · ${a.camere} camere · ${fmt(a.util)} m²</option>`).join('')}</optgroup>`).join('');
+const base=()=>location.href.split('#')[0];
+function showApt(a){$('#sel').value=a?a.id:'';$('#lnk').value=base()+'#'+(a?a.id:'tur');
+  if(!a){$('#apc').innerHTML=`<div class="ph ar43"><img src="${rimg('r02')}" alt="${esc(rcap('r02'))}" loading="lazy"></div>`;interior(null);return;}
+  const cap=CAPITOLE.find(c=>c.id===CAP_PT[a.bloc==='A'?'A':a.tip]);
+  $('#apc').innerHTML=`<div class="planBox" id="pb" role="button" tabindex="0" aria-label="Mărire plan">${cropSVG(a,40)}<span class="zoomTag">Mărire</span></div>
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-top:20px"><div><h3>${esc(label(a))} · ${bname(a.bloc)}</h3><p class="mut" style="margin-top:6px">${nv(a)} · ${a.camere} camere · ${fmt(a.util)} m² utili · ${esc(a.extTxt)}</p></div>${pillHTML(a)}</div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px"><button class="btn b-ink" id="play">Clădirea în tur · ${mmss(cap.t)}</button><a class="btn b-line" href="apartament.html#${a.id}">Pagina apartamentului</a></div>
+    <p class="note" style="margin-top:14px">Mai jos: încăperile apartamentului, în imagini orientative.</p>`;
+  const o=()=>lightbox().open([{html:cropSVG(a,60),cap:label(a)+' · plan'}]);$('#pb').onclick=o;$('#pb').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();o();}};
+  $('#play').onclick=()=>{seek(cap.id,true);$('#tur').scrollIntoView();};interior(a);}
+let IV={a:null,k:0};
+function interior(a){const L=a?interiorRooms(a):[];$('#interior').hidden=!L.length;if(!L.length)return;IV={a,k:0};
+  $('#ivt').textContent=`${label(a)} · ${bname(a.bloc)}, ${nv(a).toLowerCase()}`;$('#ivnote').textContent=AI_NOTE;
+  $('#ivr').innerHTML=L.map((r,i)=>`<button data-k="${i}" aria-pressed="false">${esc(r.n)}</button>`).join('')+`<p class="note" style="color:#9fb0bb;margin-top:10px">Suprafață utilă totală: ${fmt(a.util)} m²</p>`;
+  showRoom(0);}
+function showRoom(k){const L=interiorRooms(IV.a);IV.k=(k+L.length)%L.length;const r=L[IV.k],im=$('#ivi');im.style.opacity=0;
+  const done=()=>{im.style.opacity=1;};im.onload=done;im.src=r.img;im.alt=`${r.n}, imagine orientativă`;if(im.complete)setTimeout(done,30);
+  $('#ivl').textContent=`${r.n} · imagine orientativă`;$$('#ivr button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===IV.k));}
+$('#ivp').innerHTML=ICON.left;$('#ivn').innerHTML=ICON.right;$('#ivp').onclick=()=>showRoom(IV.k-1);$('#ivn').onclick=()=>showRoom(IV.k+1);
+$('#ivr').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)showRoom(+b.dataset.k);});
+$('#ivi').addEventListener('click',()=>openInterior(IV.a,IV.k));$('#ivi').style.cursor='zoom-in';
+$('#sel').addEventListener('change',e=>{const a=byId[e.target.value];showApt(a);if(a){setHash(a.id);seek(CAP_PT[a.bloc==='A'?'A':a.tip]);}});
+$('#cp').onclick=async()=>{const t=$('#lnk').value;try{await navigator.clipboard.writeText(t);$('#cpm').textContent='Linkul a fost copiat.';}catch(_){$('#lnk').select();$('#cpm').textContent='Selectează linkul și copiază-l manual.';}};
+function route(){const h=location.hash.slice(1).toLowerCase();const a=byId[h];
+  if(a){showApt(a);seek(CAP_PT[a.bloc==='A'?'A':a.tip]);setTimeout(()=>$('#tur').scrollIntoView(),80);}
+  else{showApt(null);if(CAPITOLE.some(c=>c.id===h)){seek(h);setTimeout(()=>$('#tur').scrollIntoView(),80);}else mark(CAPITOLE[0].id);}}
+addEventListener('hashchange',route);route();setTimeout(motion,0);
+}
+</script>
+</body>
+</html>

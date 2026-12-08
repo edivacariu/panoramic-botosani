@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panoramic Mănăstirea Doamnei – Panoramic Botoșani</title>
+<meta name="description" content="Panoramic Mănăstirea Doamnei: imobil cu 8 apartamente, deschis spre natură, pădure și liniște. Proiect finalizat și locuit.">
+<meta property="og:image" content="assets/img/md/foto-gradini.jpg">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="icon" type="image/png" href="assets/img/favicon.png"><link rel="apple-touch-icon" href="assets/img/logo-180.png">
+<style>
+.mdTop{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
+.mdVid{border-radius:var(--r1);overflow:hidden;background:#000;aspect-ratio:9/16;max-height:78vh;margin-inline:auto;width:100%}
+.mdVid video{display:block;width:100%;height:100%;object-fit:contain}
+.mdTxt p+p{margin-top:18px}
+.mg2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.mg4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px}
+.mg2 figure,.mg4 figure{margin:0}.mg2 button,.mg4 button{all:unset;display:block;cursor:zoom-in;border-radius:var(--r1);overflow:hidden;width:100%}
+.mg2 .t{aspect-ratio:16/10}.mg4 .t{aspect-ratio:9/16;background:#0c1e17;border-radius:var(--r1);overflow:hidden}
+.mg2 img,.mg4 img,.mg4 video{width:100%;height:100%;object-fit:cover;display:block}.mg4 video{object-fit:contain}
+.mg2 button:hover img,.mg4 button:hover img{transform:scale(1.03);transition:transform 1.2s var(--ease)}
+.mg2 figcaption,.mg4 figcaption{font-size:14px;color:var(--mut);margin-top:8px}
+@media(max-width:860px){.mg2{grid-template-columns:1fr}.mg4{grid-template-columns:1fr 1fr}}
+.mdR{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.mdR button{all:unset;cursor:zoom-in;display:block;border-radius:var(--r1);overflow:hidden}
+.mdR img{width:100%;height:auto;display:block;transition:transform 1.2s var(--ease)}.mdR button:hover img{transform:scale(1.03)}
+.mdR figure{margin:0}.mdR figcaption{font-size:14px;color:var(--mut);margin-top:8px}
+@media (max-width:860px){.mdClip{flex-direction:column;align-items:stretch}.mdVid.sm{max-width:none}.mdTop{grid-template-columns:1fr}.mdVid{max-width:420px}.mdR{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+  <section class="phead"><div class="wrap">
+    <nav class="crumb" aria-label="Unde ești"><a href="index.html">Acasă</a><span aria-hidden="true">/</span><a href="proiecte.html">Proiecte</a><span aria-hidden="true">/</span><span>Mănăstirea Doamnei</span></nav>
+    <div class="row"><div><span class="pill" style="margin-bottom:18px">Finalizat și locuit</span><h1 style="font-size:clamp(40px,6vw,84px)">Panoramic<br>Mănăstirea Doamnei</h1><p class="lead">Primul proiect Panoramic, finalizat și locuit: un imobil cu 8 apartamente, într-o zonă liniștită, cu deschidere către pădure.</p><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:26px"><a class="btn b-ink" href="tur-manastirea-doamnei.html">Tur virtual <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a><a class="btn b-line" href="#apartamente">Apartamentele</a></div></div></div>
+  </div></section>
+
+  <section class="sec tight"><div class="wrap mdTop">
+    <div class="mdVid rv"><video id="mdv" controls playsinline muted preload="metadata" aria-label="Filmare reală în Panoramic Mănăstirea Doamnei"></video></div>
+    <div class="mdTxt rv"><p class="kicker">Despre proiect</p><div id="desc" class="lead"></div>
+      <div class="specs" style="margin-top:32px" id="sp"></div>
+      <p class="mut" style="margin-top:16px;font-size:14px">Filmare reală, în imobilul finalizat.</p><p class="lead" style="margin-top:28px;font-size:17px" id="firma"></p></div>
+  </div></section>
+
+  <section class="sec white" style="border-block:1px solid var(--line)"><div class="wrap">
+    <div class="rv" style="max-width:760px;margin-bottom:36px"><p class="kicker">Fotografii și filmări reale</p><h2>Imobilul astăzi</h2></div>
+    <div class="mg2" id="fotoL"></div>
+    <div class="mg4" id="fotoP"></div>
+  </div></section>
+
+
+  <section class="sec stone" id="apartamente" style="scroll-margin-top:120px"><div class="wrap">
+    <div class="rv" style="max-width:760px"><p class="kicker">Apartamentele</p><h2>8 apartamente, pe trei niveluri</h2><p class="lead" style="margin-top:18px">Suprafețele provin din planurile de arhitectură. Toate apartamentele sunt locuite.</p></div>
+    <div class="frame rv" style="margin-top:36px"><table class="tbl stack"><thead><tr><th style="padding:14px 16px">Apartament</th><th style="padding:14px 16px">Nivel</th><th class="num" style="padding:14px 16px">Camere</th><th class="num" style="padding:14px 16px">Suprafață utilă</th><th class="num" style="padding:14px 16px">Terase</th><th></th></tr></thead><tbody id="ap"></tbody></table></div>
+  </div></section>
+
+  <section class="sec dark"><div class="wrap g2">
+    <div class="rv"><p class="kicker">Tur virtual</p><h2>Proiectul, așa cum a fost gândit</h2>
+      <p class="lead" style="margin-top:20px">Filmul de prezentare din faza de proiect, împărțit pe capitole, și planul fiecărui apartament, cu suprafețele încăperilor.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:30px"><a class="btn b-white" href="tur-manastirea-doamnei.html">Tur virtual <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a><a class="btn b-line" href="galerie.html#manastirea-doamnei">Galeria proiectului</a></div></div>
+    <a class="ph ar169 rv" href="tur-manastirea-doamnei.html" aria-label="Tur virtual"><img src="assets/video/md-randare.jpg" alt="Cadru din filmul de prezentare al proiectului" loading="lazy"></a>
+  </div></section>
+
+  <section class="sec"><div class="wrap g2">
+    <div class="rv"><p class="kicker">Locație</p><h2>Mănăstirea Doamnei, lângă Botoșani</h2><p class="lead" style="margin-top:18px" id="loc"></p></div>
+    <div class="rv" id="map"></div>
+  </div></section>
+
+  <section class="sec dark"><div class="wrap g2">
+    <div class="rv"><h2>Acum construim Panoramic Stâncești</h2></div>
+    <div class="rv" style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn b-white" href="apartamente.html">Apartamentele Panoramic Stâncești <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a><a class="btn b-line" href="proiecte.html">Toate proiectele</a></div>
+  </div></section>
+</main>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+{
+chrome('md');
+const P=PROIECTE.find(p=>p.id==='manastirea-doamnei');
+const v=$('#mdv');v.poster=MD.poster;v.src=MD.video;
+$('#desc').innerHTML=MD.descriere.map(t=>`<p>${esc(t)}</p>`).join('');
+$('#firma').textContent=FIRMA;
+$('#sp').innerHTML=[['Apartamente','8'],['Niveluri','Parter + 2 etaje'],['Acces','Lift și scară'],['Stare','Finalizat și locuit'],['Perioada','2023 – 2024'],['Încălzire','În pardoseală, cu pompe de căldură'],['Construit de','SC Interior Innovation SRL']].map(([k,x])=>`<div><span>${k}</span><b>${x}</b></div>`).join('');
+{const F=MD.foto,land=F.filter(f=>/gradini|bariera/.test(f[0])),port=F.filter(f=>!/gradini|bariera/.test(f[0])),all=[...land,...port];
+ const fig=(f,cls)=>`<figure class="rv"><button class="t" data-i="${all.indexOf(f)}" aria-label="Mărire: ${esc(f[1])}"><img src="${f[0]}" alt="${esc(f[1])}" loading="lazy"></button><figcaption>${esc(f[1])}</figcaption></figure>`;
+ const vid=c=>`<figure class="rv"><div class="t"><video controls playsinline muted preload="metadata" poster="${c.poster}" src="${c.src}"></video></div><figcaption>${esc(c.t)}</figcaption></figure>`;
+ $('#fotoL').innerHTML=land.map(f=>fig(f)).join('');
+ $('#fotoP').innerHTML=port.map(f=>fig(f)).join('')+MD.clipuri.filter(c=>c.v&&c.src!==MD.video).map(vid).join('');
+ $$('#fotoL button,#fotoP button').forEach(b=>b.onclick=()=>lightbox().open(all.map(([a,c])=>({src:a,cap:c+' · fotografie reală'})),+b.dataset.i));}
+const AP=MD.apartamente,plans=AP.map(a=>({src:a.plan,cap:`Ap. ${a.n} · ${a.niv} · ${String(a.util).replace(".",",")} m² utili`}));
+$('#ap').innerHTML=AP.map((a,i)=>`<tr data-i="${i}"><td data-l="Apartament"><b>Ap. ${a.n}</b></td><td data-l="Nivel">${a.niv}</td><td class="num" data-l="Camere">${a.camere}</td><td class="num" data-l="Suprafață utilă">${String(a.util).replace(".",",")} m²</td><td class="num" data-l="Terase">${String(a.terase).replace(".",",")} m²</td><td class="num"><span class="tlink">Plan</span></td></tr>`).join('');
+$$('#ap tr').forEach(r=>r.onclick=()=>lightbox().open(plans,+r.dataset.i));
+$('#loc').innerHTML=`Localitatea Mănăstirea Doamnei, județul Botoșani. Pe Google Maps: <a href="${esc(mapsLink(P.plusCode))}" target="_blank" rel="noopener">${esc(P.plusCode)}</a>.`;
+$('#map').innerHTML=mapBox(P.plusCode,'assets/img/md/r-sus.jpg','Hartă: Panoramic Mănăstirea Doamnei');
+}
+</script>
+</body>
+</html>

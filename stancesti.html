@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panoramic Stâncești – complex boutique, la 6 minute de Botoșani</title>
+<meta name="description" content="Panoramic Stâncești, singurul complex boutique din Botoșani, la 6 minute de oraș: 20 de apartamente de 2 și 3 camere, într-un bloc P+2 și două duplexuri. Fiecare locuință are terasă proprie.">
+<meta property="og:title" content="Panoramic Stâncești – complex boutique, la 6 minute de Botoșani">
+<meta property="og:description" content="20 de apartamente de 2 și 3 camere, într-un bloc P+2 și două duplexuri. Fiecare locuință are terasă proprie.">
+<meta property="og:image" content="assets/img/renders/r11.jpg">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="icon" type="image/png" href="assets/img/favicon.png"><link rel="apple-touch-icon" href="assets/img/logo-180.png">
+<style>
+.stg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stg>*{margin:0}
+.stg button,.stg .vv{all:unset;display:block;cursor:zoom-in;border-radius:var(--r1);overflow:hidden;aspect-ratio:3/4;background:#0c1e17;position:relative}
+.stg .vv{cursor:auto}
+.stg video{object-fit:contain!important}
+.stg img,.stg video{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s var(--ease)}
+.stg button:hover img{transform:scale(1.04)}
+.stg figcaption{font-size:13px;color:#c4cbc2;margin-top:8px}
+@media(max-width:900px){.stg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hero::after{background:linear-gradient(90deg,rgba(9,24,18,.78) 0%,rgba(9,24,18,.5) 38%,rgba(9,24,18,.08) 68%),linear-gradient(180deg,rgba(9,24,18,.45) 0%,rgba(9,24,18,0) 25%,rgba(9,24,18,0) 55%,rgba(9,24,18,.75) 100%)}
+.apr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.apr>div{padding:24px 22px 26px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff;display:flex;flex-direction:column;gap:10px}
+.apr svg{width:26px;height:26px;color:var(--wood)}
+.apr b{font:500 clamp(26px,2.4vw,34px)/1 var(--serif);color:var(--char)}
+.apr span{font-size:15px;color:var(--ink2);line-height:1.5}
+.crd{margin-top:28px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;background:var(--stone);border-radius:var(--r2);padding:clamp(22px,3vw,36px)}
+.crd>div:first-child{max-width:720px}
+@media(max-width:1000px){.apr{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.apr{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+  <section class="hero" aria-label="Prezentare">
+    <img src="assets/img/renders/r11.jpg" alt="Blocul al ansamblului Panoramic, cu terase curbe pe toată fațada" fetchpriority="high">
+    <span class="rtag">Randare</span>
+    <div class="hin"><div class="wrap">
+      <h1>Panoramic<br>Stâncești</h1>
+      <div class="sub">
+        <p><b style="font-weight:600">Singurul complex boutique din Botoșani, la doar 6 minute de oraș.</b> 20 de apartamente de 2 și 3 camere, într-un bloc P+2 și două duplexuri, fiecare cu terasă proprie.</p>
+        <div class="btns"><a class="btn b-white" href="apartamente.html">Apartamente <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a><a class="btn b-ghost" href="tur-virtual.html">Tur virtual</a></div>
+      </div>
+      <div class="facts" id="facts"></div>
+    </div></div>
+  </section>
+
+  <div class="marq" aria-hidden="true"><div class="tr" id="marq"></div></div>
+
+  <section class="sec"><div class="wrap g2 top">
+    <div class="rv"><p class="kicker">Proiectul</p><h2>Un complex boutique, cu terasă la fiecare locuință.</h2></div>
+    <div class="rv"><p class="lead" id="desc"></p><p class="mut" style="margin-top:14px;font-size:15px" id="per"></p>
+      <div class="nums" id="nums" style="margin-top:44px"></div></div>
+  </div></section>
+
+  <section class="sec dark"><div class="wrap g2 top">
+    <div class="rv"><p class="kicker">Ce înseamnă boutique</p><h2>Primul complex boutique din Botoșani</h2></div>
+    <div class="rv" id="btq"></div>
+  </div></section>
+
+  <section class="sec tight"><div class="wrap">
+    <div class="rv" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:36px"><div><p class="kicker">Dotări</p><h2>Dotările Panoramic Stâncești</h2></div><a class="tlink" href="proiect.html#dotari">Toate dotările <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div>
+    <div id="dotari" class="rv"></div>
+  </div></section>
+
+  <section class="sec stone"><div class="wrap">
+    <div class="rv" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:44px"><div style="max-width:760px"><p class="kicker">Clădiri și apartamente</p><h2>Trei clădiri, patru tipuri de apartamente</h2><p class="lead" style="margin-top:16px">Un bloc P+2 cu 12 apartamente de 2 și 3 camere și două duplexuri P+1 cu câte 4 apartamente de 3 camere.</p></div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn b-line" href="apartamente.html#bloc">Bloc</a><a class="btn b-line" href="apartamente.html#duplex-1">Duplex 1</a><a class="btn b-line" href="apartamente.html#duplex-2">Duplex 2</a></div></div>
+    <div class="types" id="types"></div>
+  </div></section>
+
+  <section class="band" aria-label="Selector pe planul ansamblului">
+    <img src="assets/img/renders/r02.jpg" alt="Ansamblul văzut de sus: blocul în față, cele două duplexuri în spate" loading="lazy">
+    <div class="wrap rv"><h2>Selectați clădirea, apoi apartamentul, direct pe planuri</h2><p>Fiecare nivel, cu fiecare apartament marcat, împreună cu planul, suprafețele și terasa acestuia.</p>
+      <a class="btn b-white" href="apartamente.html">Selectorul de apartamente <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div>
+  </section>
+
+  <section class="sec dark" id="santier"><div class="wrap">
+    <div class="rv" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:36px"><div style="max-width:760px"><p class="kicker">Din șantier · noiembrie 2026</p><h2>Stadiul lucrărilor</h2>
+      <p class="lead" style="margin-top:18px" id="snota"></p></div><a class="btn b-line" href="galerie.html#stancesti">Toate fotografiile</a></div>
+    <div class="stg rv" id="stg"></div>
+  </div></section>
+
+  <section class="sec stone"><div class="wrap loc">
+    <div><p class="kicker">Locație</p><h2>Stâncești, la marginea Botoșaniului</h2>
+      <p class="lead" style="margin-top:20px">Ansamblul se află în Stâncești, lângă Botoșani. Pe Google Maps îl găsiți la <b style="font-weight:600">PJV2+9V Stâncești</b>. Vă așteptăm la fața locului, cu programare telefonică.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:30px"><a class="btn b-ink" id="mapBtn" target="_blank" rel="noopener">Google Maps <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a><a class="btn b-line" id="locTel"></a></div></div>
+    <div id="mapBox"></div>
+  </div></section>
+
+  <section class="sec" id="aproape"><div class="wrap">
+    <div class="rv" style="max-width:760px;margin-bottom:clamp(30px,3vw,44px)"><p class="kicker">În apropiere</p><h2>Liniștea de la marginea orașului, cu tot ce aveți nevoie aproape</h2>
+      <p class="lead" style="margin-top:18px">Timpi aproximativi, cu mașina.</p></div>
+    <div class="apr rv" id="apr"></div>
+    <div class="crd rv"><div><p class="kicker" style="margin-bottom:10px">Finanțare</p><p class="lead" id="credit" style="margin:0"></p></div><div id="crdBtn"></div></div>
+  </div></section>
+
+  <section class="sec dark"><div class="wrap g2">
+    <div class="rv"><p class="kicker">Tur virtual</p><h2>Vizitați ansamblul virtual, înainte de vizionare.</h2>
+      <p class="lead" style="margin-top:22px">Un tur de două minute pe lângă bloc, prin curtea interioară, pe la duplexuri și terase.</p>
+      <a class="btn b-white" href="tur-virtual.html" style="margin-top:32px">Tur virtual <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div>
+    <a class="ph ar169 rv" href="tur-virtual.html" aria-label="Tur virtual"><img src="assets/video/poster.jpg" alt="Cadru din turul virtual: blocul văzut din curte" loading="lazy"></a>
+  </div></section>
+  <section class="sec tight"><div class="wrap g2">
+    <div><p class="kicker">Celălalt proiect</p><h2>Panoramic Mănăstirea Doamnei, finalizat și locuit</h2>
+      <p class="lead" style="margin-top:20px">Primul nostru proiect: 8 apartamente deschise spre natură, construite de noi și locuite astăzi.</p>
+      <a class="btn b-ink" href="manastirea-doamnei.html" style="margin-top:28px">Detalii proiect <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div>
+    <a class="ph ar43" href="manastirea-doamnei.html" aria-label="Panoramic Mănăstirea Doamnei"><img src="assets/img/md/foto-gradini.jpg" alt="Panoramic Mănăstirea Doamnei, fotografie reală" loading="lazy"></a>
+  </div></section>
+</main>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+{
+chrome('stancesti',true);
+const real=apts,uMin=Math.min(...real.map(a=>a.util)),uMax=Math.max(...real.map(a=>a.util)),tMax=Math.max(...real.map(a=>a.extM)),nD=apts.filter(a=>a.stare==='disponibil').length;
+$('#facts').innerHTML=[[`${apts.length} locuințe`,'în 3 clădiri'],[`${fmt(uMin)}–${fmt(uMax)} m²`,'suprafață utilă'],[`până la ${fmt(tMax)} m²`,'terasă proprie']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+$('#desc').textContent=CONFIG.descriere;
+$('#nums').innerHTML=[[apts.length,'locuințe'],[3,'clădiri'],['2–3','camere'],[2,'locuri de parcare la fiecare apartament']].map(([b,s])=>`<div><b>${esc(b)}</b><span>${s}</span></div>`).join('');
+$('#types').innerHTML=Object.entries(TIPURI_INFO).map(([k,v])=>{const L=apts.filter(a=>a.tip===k),mn=Math.min(...L.map(a=>a.util)),mx=Math.max(...L.map(a=>a.util)),rep=byId[v.rep];
+  return `<a class="type rv" href="apartament.html#${rep.id}"><div class="pl">${cropSVG(rep,30)}</div><div><span class="mut small">${v.s} · ${L.length} apartamente</span><h3 style="margin-top:4px">${v.t}</h3></div>
+    <div class="row"><b>${mn===mx?fmt(mn):fmt(mn)+'–'+fmt(mx)} m²</b><span class="arrow">${ICON.arrow}</span></div></a>`;}).join('');
+$('#snota').textContent=FOTO_NOTA;
+{const F=FOTO.filter(f=>f[2]==='stancesti');
+ $('#stg').innerHTML=F.slice(0,3).map((f,i)=>`<figure><button data-i="${i}" aria-label="Mărire: ${esc(f[1])}"><img src="${f[0]}" alt="${esc(f[1])}, ${FOTO_DATA}" loading="lazy"></button><figcaption>${esc(f[1])}</figcaption></figure>`).join('')+`<figure><div class="vv"><video controls playsinline muted preload="metadata" poster="${CLIPURI_ST[2].poster}" src="${CLIPURI_ST[2].src}"></video></div><figcaption>${esc(CLIPURI_ST[2].t)}</figcaption></figure>`;
+ $$('#stg button').forEach(b=>b.onclick=()=>lightbox().open(F.map(f=>({src:f[0],cap:f[1]+' · '+FOTO_DATA+', în execuție'})),+b.dataset.i));}
+$('#dotari').innerHTML=dotariGrid(['cheie','pardoseala','ac','geam','fonic','parcare','terasa'].map(k=>DOTARI.find(d=>d.ic===k)).filter(Boolean),true);
+{const AI={oras:'<path d="M3 21h18M5 21V9l5-3v15M10 21V4l9 4v13M13 10h3M13 13h3M13 16h3"/>',magazin:'<path d="M3 4h2l2.4 11h11L21 7H6.2"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/>',scoala:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/>',lac:'<path d="M2 15c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.5 5-1M2 19c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.5 5-1"/><path d="M12 11c-2-1-3-3-2-6 2 1 3 3 2 6zm0 0c2-1 3-3 2-6-2 1-3 3-2 6z"/>',drum:'<path d="M8 3L4 21M16 3l4 18M12 4v3M12 10v4M12 17v3"/>',avion:'<path d="M10.5 3.5l1.5-1.5 1.5 1.5V9l8 5v2l-8-2.5V18l2.5 2v1.5L12 20.5l-4 1V20l2.5-2v-4.5l-8 2.5v-2l8-5z"/>',bus:'<rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 21v-3M16 21v-3"/><circle cx="8" cy="14.5" r="1"/><circle cx="16" cy="14.5" r="1"/>'};
+ $('#apr').innerHTML=APROAPE.map(([k,t,d])=>`<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${AI[k]}</svg><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join('');
+ $('#credit').textContent=CREDIT;$('#crdBtn').innerHTML=callBtns('Bună ziua, aș dori detalii despre achiziția prin credit ipotecar la Panoramic Stâncești.','b-ink','b-line');}
+$('#btq').innerHTML=BOUTIQUE_TXT.map(t=>`<p class="lead" style="margin-bottom:18px">${esc(t)}</p>`).join('');
+{const P=PROIECTE.find(p=>p.id==='stancesti');$('#per').textContent=P.perioadaTxt+'.';}
+$('#marq').innerHTML=Array(2).fill(['Încălzire în pardoseală','Geamuri tripan','Aer condiționat','Izolare fonică','Terase generoase','2 locuri de parcare','Parcare cu barieră','Loc de joacă'].map(t=>`<span>${t}</span>`).join('')).join('');
+$('#mapBtn').href=mapsLink(CONFIG.plusCode);$('#mapBox').innerHTML=mapBox(CONFIG.plusCode,rimg('r02'),'Ansamblul văzut de sus');$('#locTel').href=telHref;$('#locTel').innerHTML=ICON_TEL+' '+esc(CONFIG.telefon);
+reveal();
+}
+</script>
+</body>
+</html>

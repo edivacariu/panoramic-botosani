@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tur virtual – Panoramic Mănăstirea Doamnei</title>
+<meta name="description" content="Turul virtual al proiectului Panoramic Mănăstirea Doamnei: imobilul, parcarea, terasele și grădinile, apoi fiecare apartament cu planul lui.">
+<meta property="og:image" content="assets/video/md-randare.jpg">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="icon" type="image/png" href="assets/img/favicon.png"><link rel="apple-touch-icon" href="assets/img/logo-180.png">
+<style>
+.tv{display:grid;grid-template-columns:minmax(0,1fr) 360px;background:var(--char);color:#fff;border-radius:var(--r2);overflow:hidden}
+@media(max-width:1020px){.tv{grid-template-columns:minmax(0,1fr)}}
+.tv video{display:block;width:100%;height:auto;background:#000}
+.chap{padding:18px;border-left:1px solid #34383c;display:flex;flex-direction:column;gap:4px;max-height:100%;overflow:auto}
+@media(max-width:1020px){.chap{border-left:0;border-top:1px solid #34383c}}
+.chap h3{font-size:18px;padding:6px 10px 12px}
+.chap button{all:unset;cursor:pointer;display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;padding:11px 10px;border-radius:10px;font-size:15px;line-height:1.35}
+.chap button span{color:#8f8c86;font-variant-numeric:tabular-nums}
+.chap button:hover{background:var(--char2)}.chap button[aria-current=true]{background:#fff;color:var(--ink)}.chap button[aria-current=true] span{color:var(--mut)}
+.chap button:focus-visible{outline:2px solid var(--wood2)}
+.apPick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+@media(max-width:900px){.apPick{grid-template-columns:minmax(0,1fr)}}
+.share{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.share input{flex:1 1 220px;font:14px Inter,sans-serif;background:#fff;border:1px solid var(--line);color:var(--ink2);border-radius:999px;min-height:48px;padding:0 18px}
+.selwrap label{display:grid;gap:6px;font-size:14px;color:var(--mut)}
+.selwrap select{font:16px Inter,sans-serif;min-height:52px;border-radius:12px;border:1px solid var(--line);background:#fff;padding:0 14px;color:var(--ink)}
+</style>
+<style>
+.mdPick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:28px}
+@media(max-width:560px){.mdPick{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.planImg{all:unset;display:block;cursor:zoom-in;border-radius:var(--r1);overflow:hidden;background:#fff;border:1px solid var(--line)}
+.planImg img{display:block;width:100%;height:auto}
+</style>
+</head>
+<body>
+<main>
+  <section class="phead"><div class="wrap">
+    <nav class="crumb" aria-label="Unde ești"><a href="index.html">Acasă</a><span aria-hidden="true">/</span><a href="manastirea-doamnei.html">Mănăstirea Doamnei</a><span aria-hidden="true">/</span><span>Tur virtual</span></nav>
+    <div class="row"><div><h1 style="font-size:clamp(44px,6.4vw,88px)">Tur virtual</h1>
+      <p class="lead">Panoramic Mănăstirea Doamnei, de la stradă până la grădinile de la parter, ziua și seara. Selectați un capitol pentru a merge direct la acesta, apoi un apartament pentru a-i vedea planul.</p></div></div>
+  </div></section>
+
+  <section id="tur" style="padding-bottom:clamp(56px,7vw,96px)"><div class="wrap">
+    <div class="tv"><div><video id="vid" controls playsinline preload="metadata" aria-label="Turul virtual al proiectului Panoramic Mănăstirea Doamnei"></video></div>
+      <div class="chap" id="chap"><h3>Capitole</h3></div></div>
+    <p class="note" style="margin-top:12px">Film de prezentare din faza de proiect (randare), în proporțiile originale. Proiectul este finalizat și locuit; <a href="manastirea-doamnei.html">fotografiile și filmările reale</a> sunt pe pagina proiectului.</p>
+  </div></section>
+
+  <section class="sec white" id="apartament" style="border-top:1px solid var(--line)"><div class="wrap apPick">
+    <div><p class="kicker">Turul unui apartament</p><h2 style="font-size:clamp(30px,3.6vw,48px)">Selectați apartamentul</h2>
+      <p class="lead" style="margin-top:18px">Fiecare plan are încăperile cu suprafețele lor, din proiectul de arhitectură. Linkul de mai jos deschide direct apartamentul selectat.</p>
+      <div class="mdPick" id="pick" role="group" aria-label="Apartamente"></div>
+      <div class="specs" style="margin-top:28px" id="sp"></div>
+      <div class="share"><input id="lnk" readonly aria-label="Link direct către apartament"><button class="btn b-ink" id="cp">Copiere link</button></div>
+      <p class="note" id="cpm" role="status" style="margin-top:8px"></p></div>
+    <div id="apc"></div>
+  </div></section>
+
+  <section class="sec tight" id="interior"><div class="wrap">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:24px"><div><p class="kicker">Interioare</p><h2 style="font-size:clamp(28px,3.4vw,44px)">Interioarele din proiect</h2></div><span class="aitag">Randări, orientative</span></div>
+    <div class="iv"><div class="st"><img id="ivi" alt=""><button class="ibtn nv l" id="ivp" aria-label="Imaginea anterioară"></button><button class="ibtn nv r" id="ivn" aria-label="Imaginea următoare"></button><span class="lbl" id="ivl"></span></div>
+      <div class="sd" id="ivr"></div></div>
+    <p class="note" style="margin-top:12px">Randări de interior din faza de proiect. Nu arată un apartament anume; finisajele și mobilierul sunt orientative.</p>
+  </div></section>
+</main>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+{
+chrome('mdtur');
+const C=CAPITOLE_MD,v=$('#vid'),film=MD.clipuri.find(c=>!c.v);v.poster=film.poster;v.src=film.src;
+const mmss=t=>`${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`;
+$('#chap').insertAdjacentHTML('beforeend',C.map(c=>`<button data-c="${c.id}" aria-current="false"><span>${mmss(c.t)}</span>${esc(c.titlu)}</button>`).join(''));
+const mark=id=>$$('#chap button').forEach(b=>b.setAttribute('aria-current',b.dataset.c===id));
+const seek=(id,play)=>{const c=C.find(x=>x.id===id);if(!c)return;const go=()=>{v.currentTime=c.t;if(play)v.play().catch(()=>{});};if(v.readyState>=1)go();else v.addEventListener('loadedmetadata',go,{once:true});mark(c.id);};
+$('#chap').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(b){seek(b.dataset.c,true);setHash(b.dataset.c);}});
+v.addEventListener('timeupdate',()=>{let cur=C[0];for(const c of C)if(v.currentTime+.3>=c.t)cur=c;mark(cur.id);});
+
+const AP=MD.apartamente,n2=x=>String(x).replace('.',',');
+$('#pick').innerHTML=AP.map(a=>`<button class="tp" data-n="${a.n}" aria-pressed="false"><b>Ap. ${a.n}</b><span>${a.niv} · ${a.camere} camere</span></button>`).join('');
+const base=()=>location.href.split('#')[0];
+function show(a){$$('#pick .tp').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===(a&&a.n)));
+  $('#lnk').value=base()+'#'+(a?'ap'+a.n:'tur');
+  if(!a){$('#sp').innerHTML='';$('#apc').innerHTML=`<div class="ph ar43"><img src="assets/img/md/r-sus.jpg" alt="Panoramic Mănăstirea Doamnei văzut de sus, randare" loading="lazy"></div>`;return;}
+  $('#sp').innerHTML=[['Nivel',a.niv],['Camere',a.camere],['Suprafață utilă',n2(a.util)+' m²'],['Terase',n2(a.terase)+' m²']].map(([k,x])=>`<div><span>${k}</span><b>${x}</b></div>`).join('');
+  $('#apc').innerHTML=`<button class="planImg" id="pi" aria-label="Mărire plan Ap. ${a.n}"><img src="${a.plan}" alt="Planul Ap. ${a.n}, ${a.niv}, cu suprafețele încăperilor"></button><p class="note" style="margin-top:10px">Apăsați pe plan pentru a-l mări.</p>`;
+  $('#pi').onclick=()=>lightbox().open(AP.map(x=>({src:x.plan,cap:`Ap. ${x.n} · ${x.niv} · ${n2(x.util)} m² utili`})),AP.indexOf(a));}
+$('#pick').addEventListener('click',e=>{const b=e.target.closest('.tp');if(!b)return;const a=AP.find(x=>x.n===+b.dataset.n);show(a);setHash('ap'+a.n);});
+$('#cp').onclick=()=>{const t=$('#lnk').value;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>$('#cpm').textContent='Linkul a fost copiat.',()=>{$('#lnk').select();$('#cpm').textContent='Selectează linkul și copiază-l.';});};
+
+/* interioare (randări) */
+const R=MD.galerie.filter(r=>r[2]==='int');let ri=0;
+$('#ivr').innerHTML=R.map((r,i)=>`<button data-i="${i}" aria-pressed="false">${esc(r[1])}<span>${i+1}</span></button>`).join('');
+function room(i){ri=(i+R.length)%R.length;const r=R[ri];$('#ivi').src=r[0];$('#ivi').alt=r[1]+', randare';$('#ivl').textContent=r[1];$$('#ivr button').forEach((b,k)=>b.setAttribute('aria-pressed',k===ri));}
+$('#ivr').addEventListener('click',e=>{const b=e.target.closest('button');if(b)room(+b.dataset.i);});
+$('#ivp').innerHTML=ICON.left;$('#ivn').innerHTML=ICON.right;$('#ivp').onclick=()=>room(ri-1);$('#ivn').onclick=()=>room(ri+1);
+$('#ivi').onclick=()=>lightbox().open(R.map(r=>({src:r[0],cap:r[1]+' · randare'})),ri);room(0);
+
+function route(){const h=location.hash.slice(1);const m=/^ap(\d)$/.exec(h);
+  if(m){const a=AP.find(x=>x.n===+m[1]);show(a);if(a)$('#apartament').scrollIntoView();}
+  else{show(null);if(C.find(c=>c.id===h)){seek(h,false);$('#tur').scrollIntoView();}}}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>

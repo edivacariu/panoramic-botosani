@@ -1,738 +1,220 @@
 <!DOCTYPE html>
 <html lang="ro">
 <head>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Panoramic Botoșani</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panoramic Botoșani – dezvoltator și constructor</title>
+<meta name="description" content="Panoramic Botoșani dezvoltă și construiește proiecte rezidențiale în apropierea Botoșaniului: Panoramic Stâncești, în vânzare, și Panoramic Mănăstirea Doamnei, finalizat și locuit. Execuție SC Interior Innovation SRL, peste 25 de ani de experiență.">
+<meta property="og:title" content="Panoramic Botoșani – un altfel de „acasă”">
+<meta property="og:description" content="Dezvoltator și constructor. Panoramic Stâncești, în vânzare, și Panoramic Mănăstirea Doamnei, finalizat și locuit.">
+<meta property="og:image" content="assets/img/md/foto-gradini.jpg">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="icon" type="image/png" href="assets/img/favicon.png"><link rel="apple-touch-icon" href="assets/img/logo-180.png">
 <style>
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-}
-
-html{
-scroll-behavior:smooth;
-}
-
-body{
-background:#F9F6F0;
-overflow-x:hidden;
-font-family:'Jost',sans-serif;
-color:#1C1C1E;
-}
-
-:root{
---gold:#C9A96E;
---gold-light:#E8D5A3;
---navy:#0D1B2A;
---cream:#F9F6F0;
---dark:#1C1C1E;
-}
-
-.font-display{
-font-family:'Cormorant Garamond',serif;
-}
-
-/* NAVBAR */
-
-.navbar{
-position:fixed;
-top:0;
-left:0;
-width:100%;
-height:90px;
-background:white;
-z-index:999;
-display:flex;
-align-items:center;
-justify-content:space-between;
-padding:0 60px;
-border-bottom:1px solid rgba(0,0,0,0.05);
-}
-
-.logo{
-display:flex;
-align-items:center;
-gap:18px;
-}
-
-.logo img{
-width:58px;
-height:58px;
-object-fit:contain;
-border-radius:50%;
-}
-
-.logo-text{
-display:flex;
-flex-direction:column;
-}
-
-.logo-text h2{
-font-size:50px;
-letter-spacing:0.08em;
-line-height:0.9;
-font-weight:600;
-color:#111;
-}
-
-.logo-text span{
-font-size:11px;
-letter-spacing:0.45em;
-color:var(--gold);
-margin-top:6px;
-}
-
-.menu{
-display:flex;
-gap:55px;
-align-items:center;
-}
-
-.menu a{
-text-decoration:none;
-color:#1C1C1E;
-font-size:12px;
-letter-spacing:0.24em;
-position:relative;
-transition:0.3s;
-}
-
-.menu a:hover{
-color:var(--gold);
-}
-
-.phone{
-background:linear-gradient(135deg,var(--gold),#b8914e);
-color:white !important;
-padding:14px 24px;
-border-radius:5px;
-font-size:12px !important;
-}
-
-/* HERO */
-
-.hero{
-width:100%;
-min-height:100vh;
-position:relative;
-display:flex;
-align-items:center;
-overflow:hidden;
-}
-
-.hero-image{
-position:absolute;
-inset:0;
-background-image:url('https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1400&q=85&auto=format&fit=crop');
-background-size:cover;
-background-position:center;
-filter:brightness(0.88);
-}
-
-.hero-overlay{
-position:absolute;
-inset:0;
-
-background:
-linear-gradient(
-105deg,
-rgba(249,246,240,0.98) 0%,
-rgba(249,246,240,0.85) 35%,
-rgba(249,246,240,0.30) 60%,
-rgba(249,246,240,0.05) 100%
-);
-
-}
-
-.hero-content{
-position:relative;
-z-index:5;
-width:100%;
-max-width:1400px;
-margin:auto;
-padding:160px 70px 120px;
-}
-
-.tag{
-display:flex;
-align-items:center;
-gap:16px;
-margin-bottom:40px;
-}
-
-.tag span{
-color:var(--gold);
-letter-spacing:0.32em;
-font-size:12px;
-}
-
-.tag-line{
-width:36px;
-height:1px;
-background:var(--gold);
-}
-
-.title{
-line-height:0.9;
-}
-
-.title h1{
-font-size:170px;
-font-weight:700;
-letter-spacing:-0.03em;
-}
-
-.title h3{
-color:var(--gold);
-letter-spacing:0.55em;
-font-weight:300;
-margin-top:20px;
-font-size:28px;
-}
-
-.gold-line{
-width:55px;
-height:2px;
-background:linear-gradient(to right,var(--gold),var(--gold-light));
-margin:40px 0;
-}
-
-.subtitle{
-font-size:58px;
-margin-bottom:18px;
-font-weight:400;
-}
-
-.description{
-color:#666;
-font-size:18px;
-max-width:560px;
-line-height:1.8;
-margin-bottom:42px;
-}
-
-.btn{
-display:inline-flex;
-align-items:center;
-gap:12px;
-background:linear-gradient(135deg,var(--gold),#b8914e);
-color:white;
-text-decoration:none;
-padding:18px 42px;
-border-radius:4px;
-letter-spacing:0.18em;
-font-size:13px;
-transition:0.35s;
-font-weight:600;
-}
-
-.btn:hover{
-transform:translateY(-4px);
-box-shadow:0 18px 40px rgba(201,169,110,0.35);
-}
-
-.stats{
-display:flex;
-gap:70px;
-margin-top:70px;
-}
-
-.stat h2{
-font-size:42px;
-font-weight:600;
-}
-
-.stat p{
-color:#888;
-letter-spacing:0.18em;
-margin-top:6px;
-font-size:11px;
-}
-
-/* CARDS */
-
-.cards-wrapper{
-position:relative;
-margin-top:-120px;
-z-index:10;
-padding:0 60px 80px;
-}
-
-.cards{
-max-width:1400px;
-margin:auto;
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:24px;
-}
-
-.card{
-background:rgba(13,27,42,0.92);
-border:1px solid rgba(201,169,110,0.18);
-border-radius:22px;
-padding:40px;
-backdrop-filter:blur(14px);
-transition:0.35s;
-}
-
-.card:hover{
-transform:translateY(-8px);
-border-color:rgba(201,169,110,0.5);
-box-shadow:0 25px 60px rgba(0,0,0,0.45);
-}
-
-.card-icon{
-width:62px;
-height:62px;
-border-radius:16px;
-background:rgba(201,169,110,0.12);
-display:flex;
-align-items:center;
-justify-content:center;
-color:var(--gold);
-font-size:26px;
-margin-bottom:28px;
-}
-
-.card h3{
-color:white;
-letter-spacing:0.18em;
-font-size:14px;
-margin-bottom:14px;
-}
-
-.card p{
-color:rgba(255,255,255,0.55);
-line-height:1.8;
-font-size:15px;
-}
-
-.card-bottom{
-margin-top:30px;
-color:var(--gold);
-letter-spacing:0.2em;
-font-size:12px;
-}
-
-/* ABOUT */
-
-.about{
-padding:120px 60px;
-background:var(--navy);
-}
-
-.about-container{
-max-width:1400px;
-margin:auto;
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:80px;
-align-items:center;
-}
-
-.about-image{
-position:relative;
-}
-
-.about-image img{
-width:100%;
-border-radius:24px;
-display:block;
-box-shadow:0 30px 70px rgba(0,0,0,0.45);
-}
-
-.experience{
-position:absolute;
-bottom:-30px;
-right:-20px;
-background:var(--gold);
-padding:28px;
-border-radius:20px;
-color:white;
-}
-
-.experience h2{
-font-size:48px;
-line-height:1;
-}
-
-.experience p{
-font-size:11px;
-letter-spacing:0.24em;
-margin-top:8px;
-}
-
-.about-text .tag{
-margin-bottom:25px;
-}
-
-.about-text h2{
-color:white;
-font-size:70px;
-line-height:1.1;
-margin-bottom:25px;
-}
-
-.about-text h2 span{
-color:var(--gold);
-}
-
-.about-text p{
-color:rgba(255,255,255,0.65);
-line-height:1.9;
-margin-bottom:24px;
-font-size:17px;
-}
-
-/* CONTACT */
-
-.contact{
-padding:120px 60px;
-background:#06111D;
-text-align:center;
-}
-
-.contact h2{
-font-size:72px;
-color:white;
-margin-bottom:25px;
-}
-
-.contact p{
-color:rgba(255,255,255,0.65);
-font-size:18px;
-margin-bottom:40px;
-}
-
-.contact-number{
-font-size:48px;
-color:var(--gold);
-text-decoration:none;
-font-family:'Cormorant Garamond',serif;
-}
-
-/* FOOTER */
-
-.footer{
-background:#040B14;
-padding:45px;
-text-align:center;
-color:rgba(255,255,255,0.55);
-font-size:13px;
-letter-spacing:0.2em;
-}
-
-/* MOBILE */
-
-@media(max-width:1100px){
-
-.title h1{
-font-size:110px;
-}
-
-.subtitle{
-font-size:42px;
-}
-
-.cards{
-grid-template-columns:1fr;
-}
-
-.about-container{
-grid-template-columns:1fr;
-}
-
-}
-
-@media(max-width:768px){
-
-.navbar{
-padding:0 24px;
-}
-
-.menu{
-display:none;
-}
-
-.logo-text h2{
-font-size:28px;
-}
-
-.hero-content{
-padding:140px 24px 120px;
-}
-
-.title h1{
-font-size:72px;
-}
-
-.title h3{
-font-size:18px;
-}
-
-.subtitle{
-font-size:36px;
-}
-
-.description{
-font-size:16px;
-}
-
-.stats{
-gap:35px;
-flex-wrap:wrap;
-}
-
-.cards-wrapper{
-padding:0 24px 70px;
-}
-
-.about{
-padding:100px 24px;
-}
-
-.contact{
-padding:100px 24px;
-}
-
-.contact h2{
-font-size:42px;
-}
-
-.contact-number{
-font-size:34px;
-}
-
-.about-text h2{
-font-size:48px;
-}
-
-}
-
+/* ---------- hero: filmări reale pe tot ecranul, text deasupra ---------- */
+.hx{position:relative;height:100svh;min-height:640px;background:var(--char3);color:#fff;overflow:hidden}
+.hx .vid{position:absolute;inset:0}
+.hx .vid video{width:100%;height:100%;object-fit:cover;display:block}
+@keyframes hxz{to{transform:scale(1.1)}}
+.hx .vid::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,24,18,.82) 0%,rgba(9,24,18,.55) 42%,rgba(9,24,18,.15) 75%),linear-gradient(180deg,rgba(9,24,18,.5) 0%,rgba(9,24,18,0) 22%,rgba(9,24,18,0) 60%,rgba(9,24,18,.85) 100%)}
+.hx .tx{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:120px 0 clamp(36px,5vw,64px)}
+.hx .eb{font-size:12.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold2);display:flex;align-items:center;gap:14px}
+.hx .eb::before{content:"";width:40px;height:1px;background:currentColor}
+.hx h1{font-size:clamp(56px,8vw,136px);line-height:.95;margin-top:26px;max-width:11ch}
+.hx h1 em{font-style:italic;color:var(--gold2)}
+.hx .sub{max-width:46ch;margin-top:28px;font-size:clamp(17px,1.35vw,19px);line-height:1.6;color:#d3dad2}
+.hx .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.hx .bot{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px;margin-top:clamp(40px,5vw,72px);border-top:1px solid rgba(255,255,255,.18)}
+.hx .facts{display:flex;gap:clamp(28px,4vw,64px)}
+.hx .facts div{padding-top:20px}
+.hx .facts b{display:block;font:500 clamp(32px,3vw,46px)/1 var(--serif);color:#fff}
+.hx .facts span{display:block;margin-top:8px;font-size:13.5px;color:#b9c3ba;line-height:1.4;max-width:16ch}
+.hx .vctl{padding-top:20px;min-width:min(340px,100%)}
+.hx .seg2{display:flex;gap:6px}
+.hx .seg2 button{all:unset;cursor:pointer;flex:1;height:22px;display:flex;align-items:center}
+.hx .seg2 button i{display:block;width:100%;height:2px;background:rgba(255,255,255,.3);overflow:hidden}
+.hx .seg2 button i b{display:block;height:100%;width:0;background:#fff}
+.hx .seg2 button:focus-visible{outline:2px solid var(--gold2)}
+.hx .vcap{font-size:13px;color:#fff;display:flex;align-items:center;gap:10px;margin-top:8px}
+.hx .vcap::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold2);flex:none}
+.hx .scr{position:absolute;z-index:2;left:50%;bottom:18px;width:1px;height:44px;background:rgba(255,255,255,.25);overflow:hidden}
+.hx .scr::after{content:"";position:absolute;left:0;top:-50%;width:1px;height:50%;background:#fff;animation:scr 2s var(--ease) infinite}
+@keyframes scr{to{top:110%}}
+@media (max-width:900px){.hx .vid::after{background:linear-gradient(180deg,rgba(9,24,18,.45) 0%,rgba(9,24,18,.1) 30%,rgba(9,24,18,.55) 60%,rgba(9,24,18,.92) 100%)}.hx .facts{gap:22px}.hx .scr{display:none}.hx .vctl{min-width:100%}}
+@media (prefers-reduced-motion:reduce){.hx .vid video{animation:none;transform:none}.hx .scr::after{animation:none}}
+/* ---------- declarație ---------- */
+.stmt{font:500 clamp(30px,3.6vw,54px)/1.14 var(--serif);letter-spacing:-.005em;color:var(--char);max-width:26ch;margin:0}
+.stmt em{font-style:italic;color:var(--wood)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,88px);margin-top:clamp(40px,5vw,72px);padding-top:clamp(28px,3vw,40px);border-top:1px solid var(--line)}
+.two p{color:var(--ink2);font-size:17px;line-height:1.7}
+@media (max-width:860px){.two{grid-template-columns:1fr}}
+/* ---------- proiecte ---------- */
+.px{position:relative;display:block;text-decoration:none;color:#fff;border-radius:var(--r2);overflow:hidden;min-height:clamp(520px,58vw,760px);background:#0c1e17}
+.px+.px{margin-top:clamp(20px,2.4vw,32px)}
+.px>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease)}
+.px:hover>img{transform:scale(1.03)}
+.px::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,24,18,.86) 0%,rgba(9,24,18,.55) 38%,rgba(9,24,18,0) 70%)}
+.px.r::after{background:linear-gradient(270deg,rgba(9,24,18,.86) 0%,rgba(9,24,18,.55) 38%,rgba(9,24,18,0) 70%)}
+.px .card2{position:absolute;z-index:1;top:0;bottom:0;left:0;width:min(560px,100%);padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;justify-content:flex-end}
+.px.r .card2{left:auto;right:0}
+.px .no{font:500 15px var(--serif);color:var(--gold2);letter-spacing:.08em}
+.px .st{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2);margin-top:auto}
+.px h3{font:500 clamp(40px,4.6vw,68px)/1 var(--serif);letter-spacing:-.01em;margin-top:14px}
+.px p{margin-top:18px;color:#d3dad2;font-size:16.5px;line-height:1.65;max-width:44ch}
+.px .fx{display:flex;flex-wrap:wrap;gap:0;margin-top:26px;border-top:1px solid rgba(255,255,255,.18)}
+.px .fx div{padding:16px 28px 0 0}.px .fx b{display:block;font:500 28px/1 var(--serif)}.px .fx span{font-size:13px;color:#a9b5ab}
+.px .go{display:inline-flex;align-items:center;gap:10px;margin-top:28px;font-weight:500;font-size:15px;border-bottom:1px solid rgba(255,255,255,.6);padding-bottom:4px;align-self:flex-start}
+.px .go svg{width:16px;height:16px;transition:transform .25s var(--ease)}.px:hover .go svg{transform:translateX(4px)}
+.px .tag{position:absolute;z-index:1;top:18px;right:18px;font-size:12px;background:rgba(9,24,18,.55);backdrop-filter:blur(6px);padding:6px 12px;border-radius:99px}
+.px.r .tag{right:auto;left:18px}
+@media (max-width:760px){.px{min-height:600px}.px::after,.px.r::after{background:linear-gradient(180deg,rgba(9,24,18,0) 20%,rgba(9,24,18,.9) 70%)}.px .card2,.px.r .card2{width:100%;left:0;right:0}}
+/* ---------- standard ---------- */
+.std{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid rgba(255,255,255,.14)}
+.std div{padding:34px 28px 4px 0}
+.std svg{width:34px;height:34px;color:var(--gold2)}
+.std h3{font:500 clamp(24px,2.2vw,30px)/1.1 var(--serif);letter-spacing:0;margin:22px 0 12px;color:#fff}
+.std p{color:#b9c3ba;font-size:15.5px;line-height:1.65}
+@media (max-width:1000px){.std{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.std{grid-template-columns:1fr}}
+/* ---------- șantier ---------- */
+.sg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.sg button{all:unset;cursor:zoom-in;display:block;border-radius:var(--r1);overflow:hidden;aspect-ratio:3/4;background:var(--stone)}
+
+.sg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s var(--ease)}.sg button:hover img{transform:scale(1.04)}
+@media (max-width:760px){.sg{grid-template-columns:1fr 1fr}.sg button:first-child{grid-column:1/-1;aspect-ratio:4/3}}
+/* ---------- citat ---------- */
+.qband{position:relative;min-height:clamp(460px,56vw,760px);display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.qband>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.qband::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,24,18,.1) 30%,rgba(9,24,18,.82))}
+.qband .wrap{position:relative;z-index:1;padding-bottom:clamp(40px,6vw,84px);width:100%}
+.qband blockquote{margin:0;font:500 clamp(30px,3.8vw,56px)/1.12 var(--serif);max-width:22ch}
+.qband cite{display:block;margin-top:22px;font-style:normal;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2)}
+/* ---------- contact ---------- */
+.ct{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,88px);align-items:start}
+.ct dl{margin:0;display:grid;border-top:1px solid var(--line)}
+.ct dl div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.ct dt{color:var(--mut);font-size:14px}.ct dd{margin:0;font-weight:500}
+.ct dd a{text-decoration:none;border-bottom:1px solid var(--line)}
+@media (max-width:860px){.ct{grid-template-columns:1fr}.ct dl div{grid-template-columns:1fr;gap:4px}}
 </style>
-
 </head>
-
 <body>
-
-<nav class="navbar">
-
-<div class="logo">
-
-<img src="logo.png" alt="Panoramic Logo">
-
-<div class="logo-text">
-<h2 class="font-display">PANORAMIC</h2>
-<span>BOTOȘANI</span>
-</div>
-
-</div>
-
-<div class="menu">
-<a href="#">PROIECT BAISA</a>
-<a href="#">PROIECT STĂNCEȘTI</a>
-<a href="#">DESPRE NOI</a>
-<a class="phone" href="tel:0748257986">0748257986</a>
-</div>
-
-</nav>
-
-<section class="hero">
-
-<div class="hero-image"></div>
-
-<div class="hero-overlay"></div>
-
-<div class="hero-content">
-
-<div class="tag">
-<span>DEZVOLTARE IMOBILIARĂ PREMIUM</span>
-<div class="tag-line"></div>
-</div>
-
-<div class="title">
-
-<h1 class="font-display">
-PANORAMIC
-</h1>
-
-<h3>BOTOȘANI</h3>
-
-</div>
-
-<div class="gold-line"></div>
-
-<h2 class="subtitle font-display">
-UN ALTFEL DE ACASĂ.
-</h2>
-
-<p class="description">
-Descoperă apartamentele Panoramic — spații proiectate cu grijă pentru confortul și stilul vieții moderne în Botoșani.
-</p>
-
-<a href="#" class="btn">
-VEZI PROIECTELE →
-</a>
-
-<div class="stats">
-
-<div class="stat">
-<h2 class="font-display">2</h2>
-<p>PROIECTE ACTIVE</p>
-</div>
-
-<div class="stat">
-<h2 class="font-display">120+</h2>
-<p>APARTAMENTE</p>
-</div>
-
-<div class="stat">
-<h2 class="font-display">7</h2>
-<p>ETAJE MODERNE</p>
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-<section class="cards-wrapper">
-
-<div class="cards">
-
-<div class="card">
-
-<div class="card-icon">🌿</div>
-
-<h3>PROIECT BAISA</h3>
-
-<p>
-Cartier liniștit, natură și confort urban.
-</p>
-
-<div class="card-bottom">
-DETALII →
-</div>
-
-</div>
-
-<div class="card">
-
-<div class="card-icon">🌲</div>
-
-<h3>PROIECT STĂNCEȘTI</h3>
-
-<p>
-Vedere panoramică și arhitectură contemporană.
-</p>
-
-<div class="card-bottom">
-DETALII →
-</div>
-
-</div>
-
-<div class="card">
-
-<div class="card-icon">👥</div>
-
-<h3>DESPRE NOI</h3>
-
-<p>
-Echipa și misiunea Panoramic Botoșani.
-</p>
-
-<div class="card-bottom">
-DETALII →
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-<section class="about">
-
-<div class="about-container">
-
-<div class="about-image">
-
-<img src="https://images.unsplash.com/photo-1460317442991-0ec209397118?w=1200&q=80&auto=format&fit=crop" alt="About Panoramic">
-
-<div class="experience">
-<h2 class="font-display">10+</h2>
-<p>ANI EXPERIENȚĂ</p>
-</div>
-
-</div>
-
-<div class="about-text">
-
-<div class="tag">
-<span>DESPRE NOI</span>
-<div class="tag-line"></div>
-</div>
-
-<h2 class="font-display">
-Construim Spații
-<br>
-<span>Pentru Viața Ta</span>
-</h2>
-
-<div class="gold-line"></div>
-
-<p>
-Panoramic Botoșani este un dezvoltator imobiliar premium cu o viziune modernă și orientată spre calitate.
-</p>
-
-<p>
-Proiectele noastre combină designul contemporan, materialele premium și confortul autentic al unei locuințe moderne.
-</p>
-
-<a href="#" class="btn">
-CONTACTEAZĂ-NE →
-</a>
-
-</div>
-
-</div>
-
-</section>
-
-<section class="contact">
-
-<h2 class="font-display">
-Contact
-</h2>
-
-<p>
-Programează o vizionare sau află mai multe detalii despre apartamentele Panoramic.
-</p>
-
-<a class="contact-number" href="tel:0748257986">
-0748257986
-</a>
-
-</section>
-
-<footer class="footer">
-
-© 2025 PANORAMIC BOTOȘANI. TOATE DREPTURILE REZERVATE.
-
-</footer>
-
+<main>
+  <section class="hx" aria-label="Panoramic Botoșani">
+    <div class="vid"><video id="hv" muted playsinline preload="metadata" aria-label="Filmări reale din proiectele Panoramic"></video></div>
+    <div class="tx"><div class="wrap">
+      <p class="eb">Dezvoltator și constructor · Botoșani</p>
+      <h1>Un altfel de <em>„acasă”</em></h1>
+      <p class="sub">Dezvoltăm și construim locuințe în care confortul unei case se regăsește într-un apartament: spații luminoase, terase ample și un cadru natural liniștit, aproape de oraș.</p>
+      <div class="btns"><a class="btn b-white" href="#proiecte">Proiectele noastre <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a><a class="btn b-ghost" href="despre.html">Despre noi</a></div>
+      <div class="bot"><div class="facts" id="facts"></div>
+        <div class="vctl"><div class="seg2" id="seg" role="group" aria-label="Filmări"></div><p class="vcap" id="vcap"></p></div></div>
+    </div></div>
+    <span class="scr" aria-hidden="true"></span>
+  </section>
+
+  <section class="sec"><div class="wrap">
+    <p class="kicker rv">Despre Panoramic</p>
+    <p class="stmt rv">Reunim dezvoltarea și construcția sub același nume, pentru a răspunde direct de <em>calitatea fiecărei locuințe</em>.</p>
+    <div class="two rv">
+      <p id="firma"></p>
+      <div><p>Această structură ne permite să coordonăm întregul proces, de la alegerea amplasamentului și proiectare până la execuție și predare, și să oferim cumpărătorilor un singur interlocutor.</p>
+        <a class="tlink" href="despre.html" style="margin-top:22px">Despre noi <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div>
+    </div>
+  </div></section>
+
+  <section class="sec" id="proiecte" style="padding-top:0;scroll-margin-top:40px"><div class="wrap">
+    <div class="rv" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:clamp(28px,3vw,44px)"><div><p class="kicker">Proiecte</p><h2>Proiectele Panoramic</h2></div><a class="tlink" href="proiecte.html">Toate proiectele <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div>
+    <div id="pjs"></div>
+  </div></section>
+
+  <section class="sec dark"><div class="wrap">
+    <div class="rv" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:clamp(36px,4vw,56px)"><div style="max-width:720px"><p class="kicker">Standardul Panoramic</p><h2>Principiile după care construim</h2></div></div>
+    <div class="std rv" id="std"></div>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <div class="rv" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:32px"><div style="max-width:720px"><p class="kicker">Panoramic Stâncești · noiembrie 2026</p><h2>Stadiul lucrărilor</h2>
+      <p class="lead" style="margin-top:18px" id="snota"></p></div><a class="btn b-line" href="stancesti.html#santier">Detalii proiect</a></div>
+    <div class="sg rv" id="sg"></div>
+  </div></section>
+
+  <section class="qband" aria-label="Fotografie reală, Panoramic Mănăstirea Doamnei">
+    <img src="assets/img/md/foto-gradini.jpg" alt="Panoramic Mănăstirea Doamnei: fațada spre grădini și priveliștea spre dealuri" loading="lazy">
+    <div class="wrap rv"><blockquote>Suprafețe vitrate ample și terase generoase, într-o legătură directă cu natura.</blockquote>
+      <cite>Panoramic Mănăstirea Doamnei · fotografie reală</cite></div>
+  </section>
+
+  <section class="sec" id="locatii"><div class="wrap">
+    <div class="rv" style="max-width:720px;margin-bottom:clamp(30px,3vw,44px)"><p class="kicker">Locații</p><h2>Unde ne găsiți</h2>
+      <p class="lead" style="margin-top:18px">Apăsați pe hartă sau pe unul dintre butoane pentru a porni navigarea în Google Maps sau Waze.</p></div>
+    <div class="g2 top rv" id="locs" style="align-items:start"></div>
+  </div></section>
+
+  <section class="sec stone"><div class="wrap ct">
+    <div class="rv"><p class="kicker">Contact</p><h2>Programați o vizionare</h2>
+      <p class="lead" style="margin-top:20px">Vă prezentăm proiectele la fața locului și vă oferim toate detaliile, inclusiv prețurile, direct la telefon sau pe WhatsApp.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:30px" id="cta"></div></div>
+    <dl class="rv" id="dl"></dl>
+  </div></section>
+</main>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+{
+chrome('acasa',true);
+const nApt=apts.length+MD.apartamente.length;
+$('#facts').innerHTML=[['25+','ani de experiență în construcții'],['2','proiecte rezidențiale'],[nApt,'apartamente']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+
+/* filmări pe rând, cu bare de progres */
+const C=HERO_CLIPS,v=$('#hv'),NC=navigator.connection||{},SLOW=NC.saveData||/(^|-)2g|3g/.test(NC.effectiveType||''),RMo=matchMedia('(prefers-reduced-motion: reduce)').matches||SLOW;let ci=0;
+$('#seg').innerHTML=C.map((c,i)=>`<button data-i="${i}" aria-label="Filmarea ${i+1}: ${esc(c.t)}"><i><b></b></i></button>`).join('');
+function play(i){ci=i;const c=C[i];v.poster=c.poster;v.src=c.src;$('#vcap').textContent=c.t;
+  $$('#seg b').forEach((b,k)=>b.style.width=k<i?'100%':'0');if(!RMo)v.play().catch(()=>{});}
+v.addEventListener('timeupdate',()=>{const b=$$('#seg b')[ci];if(b&&v.duration)b.style.width=(v.currentTime/v.duration*100)+'%';});
+v.addEventListener('ended',()=>play((ci+1)%C.length));
+$('#seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)play(+b.dataset.i);});
+play(0);
+if(RMo){v.controls=true;v.preload='none';}
+/* filmarea se oprește când nu se vede și pornește din nou când revine pe ecran */
+if('IntersectionObserver' in window&&!RMo)new IntersectionObserver(([e])=>{if(e.isIntersecting)v.play().catch(()=>{});else v.pause();}).observe(v);
+v.addEventListener('error',()=>{if(C.length>1)setTimeout(()=>play((ci+1)%C.length),400);});
+
+$('#firma').textContent=FIRMA;
+
+const ST=PROIECTE.find(p=>p.id==='stancesti'),MDp=PROIECTE.find(p=>p.id==='manastirea-doamnei');
+const PJ=[
+ {u:'stancesti.html',img:ST.img,alt:'Panoramic Stâncești, fotografie reală din noiembrie 2026',tag:ST.imgNota,st:'În vânzare · etapa finală de execuție',n:'Panoramic Stâncești',t:ST.text,f:[[apts.length,'apartamente'],['3','clădiri'],[ST.perioada,'perioada de execuție']],go:'Descoperă proiectul'},
+ {u:'manastirea-doamnei.html',img:'assets/img/md/foto-gradini.jpg',alt:'Panoramic Mănăstirea Doamnei, fotografie reală',tag:'Fotografie reală',st:'Finalizat și locuit',n:'Panoramic Mănăstirea Doamnei',t:'Primul proiect Panoramic: un imobil cu 8 apartamente și lift, într-o zonă liniștită, cu deschidere către pădure. Toate apartamentele beneficiază de suprafețe vitrate ample și terase generoase.',f:[[8,'apartamente'],['P+2','cu lift'],[MDp.perioada,'construit']],go:'Descoperă proiectul'}];
+$('#pjs').innerHTML=PJ.map((p,i)=>`<a class="px${i%2?' r':''} rv" href="${p.u}"><img src="${p.img}" alt="${esc(p.alt)}" loading="lazy"><span class="tag">${p.tag}</span>
+  <div class="card2"><span class="no">0${i+1}</span><span class="st">${esc(p.st)}</span><h3>${esc(p.n)}</h3><p>${esc(p.t)}</p>
+  <div class="fx">${p.f.map(([b,s])=>`<div><b>${esc(b)}</b><span>${s}</span></div>`).join('')}</div>
+  <span class="go">${p.go} ${ICON.arrow}</span></div></a>`).join('');
+
+const I={
+ build:'<path d="M4 29h26M7 29V11l10-6 10 6v18M13 29v-8h8v8M12 15h2m6 0h2"/>',
+ time:'<circle cx="17" cy="17" r="12"/><path d="M17 10v7l5 3"/>',
+ light:'<path d="M5 29V9h24v20M5 18h24M17 9v20"/><path d="M26 4l2-2M30 8l2-1M22 3l.5-2"/>',
+ doc:'<path d="M9 4h12l6 6v20H9z"/><path d="M21 4v6h6M13 17h10M13 22h10"/>'};
+$('#std').innerHTML=[
+ ['build','Dezvoltator și constructor','Proiectele sunt executate de SC Interior Innovation SRL. Un singur partener răspunde pentru întregul proces, de la proiectare la predare.'],
+ ['time','Experiență de peste 25 de ani','Activitate continuă în construcții rezidențiale și industriale și un prim proiect Panoramic finalizat și locuit.'],
+ ['light','Lumină și spațiu exterior','Suprafețe vitrate ample, terase generoase și amplasamente liniștite, cu deschidere către natură.'],
+ ['doc','Transparență','Planurile și suprafețele publicate provin din proiectele de arhitectură. Proiectele pot fi vizitate oricând la fața locului.']
+].map(([k,h,p])=>`<div><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">${I[k]}</svg><h3>${h}</h3><p>${p}</p></div>`).join('');
+
+$('#snota').textContent=FOTO_NOTA;
+{const F=FOTO.filter(f=>f[2]==='stancesti'),S=[F[3],F[1],F[2]].filter(Boolean);
+ $('#sg').innerHTML=S.map((f,i)=>`<button data-i="${i}" aria-label="Mărire: ${esc(f[1])}"><img src="${f[0]}" alt="${esc(f[1])}, ${FOTO_DATA}" loading="lazy"></button>`).join('');
+ $$('#sg button').forEach(b=>b.onclick=()=>lightbox().open(S.map(f=>({src:f[0],cap:f[1]+' · '+FOTO_DATA+', în execuție'})),+b.dataset.i));}
+
+$('#locs').innerHTML=[ST,MDp].map(p=>locCard(p,14)).join('');
+$('#cta').innerHTML=callBtns('Bună ziua, aș dori să programez o vizionare.','b-ink','b-line');
+$('#dl').innerHTML=[['Telefon',`<a href="${telHref}">${esc(CONFIG.telefon)}</a>`],['WhatsApp',`<a href="${esc(waHref('Bună ziua, aș dori detalii despre proiectele Panoramic.'))}" target="_blank" rel="noopener">Scrieți-ne un mesaj</a>`],['Program','Luni – Sâmbătă, 8:00 – 18:00'],
+ ['Panoramic Stâncești',`<a href="${esc(mapsLink(ST.plusCode))}" target="_blank" rel="noopener">${esc(ST.plusCode)}</a>`],['Mănăstirea Doamnei',`<a href="${esc(mapsLink(MDp.plusCode))}" target="_blank" rel="noopener">${esc(MDp.plusCode)}</a>`]].map(([k,x])=>`<div><dt>${k}</dt><dd>${x}</dd></div>`).join('');
+}
+</script>
 </body>
 </html>

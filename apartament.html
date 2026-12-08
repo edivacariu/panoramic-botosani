@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apartament – Panoramic Botoșani</title>
+<meta name="description" content="Planul, suprafețele pe încăperi și terasa apartamentului din Panoramic Botoșani.">
+<meta property="og:image" content="assets/img/renders/r11.jpg">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="icon" type="image/png" href="assets/img/favicon.png"><link rel="apple-touch-icon" href="assets/img/logo-180.png">
+</head>
+<body>
+<main id="main"></main>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+{
+chrome('apartamente');
+function spTable(a){const g=t=>a.spatii.filter(s=>s[3]===t);
+  const rows=arr=>arr.map(([n,m,p])=>`<tr><td>${esc(n)}<span class="fin">${esc(p)}</span></td><td>${fmt(m)} m²</td></tr>`).join('');
+  return `<table class="sp"><tr class="grp"><td colspan="2">Spații locuibile</td></tr>${rows(g('L'))}<tr class="sub"><td>Subtotal locuibil</td><td>${fmt(a.loc)} m²</td></tr>
+   <tr class="grp"><td colspan="2">Spații anexe</td></tr>${rows(g('N'))}<tr class="sub"><td>Subtotal anexe</td><td>${fmt(a.neloc)} m²</td></tr>
+   <tr class="grp"><td colspan="2">Exterior</td></tr>${(a.terase||[[a.ext[0],a.ext[1]]]).map(([n,m])=>`<tr><td>${esc(n)}<span class="fin">${esc(a.ext[2])}</span></td><td>${fmt(m)} m²</td></tr>`).join('')}
+   ${a.terase?`<tr class="sub"><td>Total terase</td><td>${fmt(a.ext[1])} m²</td></tr>`:''}
+   ${a.curte?`<tr><td>Curte proprie</td><td>${curteM(a)?fmt(curteM(a))+' m²':''}</td></tr>`:''}<tr class="tot"><td>Suprafață utilă</td><td>${fmt(a.util)} m²</td></tr></table>`;}
+function render(){const a=byId[location.hash.slice(1).toLowerCase()];
+  if(!a){document.title='Apartament – Panoramic Botoșani';$('#main').innerHTML=`<section class="phead"><div class="wrap"><h1 style="font-size:clamp(40px,6vw,80px)">Apartament inexistent</h1><p class="lead">Linkul nu indică un apartament existent.</p><a class="btn b-ink" href="apartamente.html" style="margin-top:28px">Toate apartamentele ${ICON.arrow}</a></div></section>`;return;}
+  document.title=`${label(a)}, ${bname(a.bloc)} – Panoramic Botoșani`;
+  const prev=apts[(a.i-1+apts.length)%apts.length],next=apts[(a.i+1)%apts.length];
+  const R=a.bloc==='A'?['r11','r05','r10','r03']:['r12','r13','r08','r06'];
+  const sim=apts.filter(x=>x.tip===a.tip&&x.id!==a.id).slice(0,6);
+  const waT='Bună ziua, sunt interesat de '+label(a)+', '+bname(a.bloc)+', Panoramic Stâncești.';
+  $('#main').innerHTML=`
+  <section class="phead" style="padding-bottom:0"><div class="wrap">
+    <nav class="crumb" aria-label="Unde ești"><a href="index.html">Acasă</a><span aria-hidden="true">/</span><a href="stancesti.html">Stâncești</a><span aria-hidden="true">/</span><a href="apartamente.html">Apartamente</a><span aria-hidden="true">/</span><a href="apartamente.html#${BSLUG[a.bloc]}">${bname(a.bloc)}</a><span aria-hidden="true">/</span><span>${esc(label(a))}</span></nav>
+    <div class="apHead"><div><p class="mut" style="margin-bottom:12px">${bname(a.bloc)} · ${nv(a)} · ${a.camere} camere</p><h1 style="font-size:clamp(48px,7vw,96px)">${esc(label(a))}</h1>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:20px">${pillHTML(a)}<span class="mut">Pentru preț și detalii, ne puteți contacta telefonic sau pe WhatsApp.</span></div></div>
+      <div class="acts">${callBtns(waT)}<a class="btn b-line" href="tur-virtual.html#${a.id}">Tur virtual</a></div></div>
+    <div class="kpis"><div><span>Camere</span><b>${a.camere}</b></div><div><span>Suprafață utilă</span><b>${fmt(a.util)} m²</b></div><div><span>${esc(a.ext[0])}</span><b>${fmt(a.ext[1])} m²</b></div><div><span>Parcare</span><b>2 locuri</b></div></div>
+  </div></section>
+
+  <section class="sec tight"><div class="wrap g2 top">
+    <div><div class="planBox" id="pb" role="button" tabindex="0" aria-label="Mărire plan">${cropSVG(a,40)}<span class="zoomTag">Mărire</span></div>
+      <p class="note" style="margin-top:12px">Planul ${esc(label(a))}, decupat din planul de arhitectură al nivelului. Suprafețele sunt cele din lista de vânzare.</p></div>
+    <div><h2 style="font-size:clamp(26px,2.8vw,36px)">Suprafețe pe încăperi</h2><div class="spw" id="spw">${spTable(a)}<button class="spMore" type="button" onclick="this.parentElement.classList.add('open')">Arată toate încăperile</button></div>
+      <h3 style="margin:36px 0 14px">Dotări incluse</h3><div class="chips">${DOTARI.filter(d=>d.g!=='ext'||['parcare','verde','joaca'].includes(d.ic)).map(d=>`<span>${dIcon(d.ic)}${esc(d.t)}</span>`).join('')}${a.nivel>0?`<span>${dIcon('terasa')}${esc(a.ext[0])} ${fmt(a.ext[1])} m²</span>`:''}${a.curte?`<span>${dIcon('curte')}${esc(curteTxt(a))}</span>`:''}</div>
+      <div class="specs" style="margin-top:36px">
+        <div><span>Clădire</span><b>${bname(a.bloc)}</b></div><div><span>Nivel</span><b>${nv(a)}</b></div><div><span>Predare</span><b>La cheie</b></div><div><span>Încălzire</span><b>În pardoseală, pe gaz</b></div><div><span>Structură</span><b>Beton armat și BCA</b></div>
+        ${a.constr?`<div><span>Suprafață construită</span><b>${fmt(a.constr)} m²</b></div><div><span>Construită, cu terase</span><b>${fmt(a.constrT)} m²</b></div>`:''}
+        <div><span>Înălțime liberă</span><b>${esc(a.inaltime||CONFIG.inaltime)}</b></div><div><span>Parcare</span><b>${PARCARE}</b></div>
+        ${a.curte?`<div><span>Curte</span><b>${curteM(a)?fmt(curteM(a))+' m²':'Curte proprie'}</b></div>`:''}
+        <div><span>Pardoseli</span><b>${[...new Set(a.spatii.map(s=>s[2]))].join(', ')}</b></div><div><span>Terasă</span><b>${esc(a.ext[2])}</b></div>
+        ${a.acces?`<div style="grid-column:1/-1"><span>Acces</span><b style="text-align:right">${esc(a.acces)}</b></div>`:''}
+        ${a.orientare?`<div><span>Orientare</span><b>${esc(a.orientare)}</b></div>`:''}
+      </div></div>
+  </div></section>
+
+  ${interiorRooms(a).length?`<section class="sec tight" style="padding-top:0"><div class="wrap">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:26px"><div><p class="kicker">Interior</p><h2 style="font-size:clamp(26px,3vw,40px)">Cum ar putea arăta ${esc(label(a))}</h2></div><a class="btn b-line" href="tur-virtual.html#${a.id}">Tur virtual</a></div>
+    <div class="roomgrid">${interiorRooms(a).map((r,i)=>`<button class="room" data-r="${i}" aria-label="Mărire: ${esc(r.n)}"><img src="${r.img}" alt="${esc(r.n)}, imagine orientativă" loading="lazy"><span class="cap"><span>${esc(r.n)}</span></span></button>`).join('')}</div>
+    <p class="note" style="margin-top:14px"><span class="aitag">Imagini AI</span> ${AI_NOTE}</p></div></section>`:''}
+
+  <section class="sec tight white" style="border-block:1px solid var(--line)"><div class="wrap g2">
+    <div><p class="kicker">Poziția</p><h2 style="font-size:clamp(26px,3vw,40px)">${esc(label(a))} pe planul nivelului</h2>
+      <p class="lead" style="margin-top:18px">${a.bloc==='A'?`Blocul are câte 4 apartamente pe nivel, în jurul scării. Ap. 1, 5 și 9 sunt la capătul dinspre duplexuri.`:`Fiecare duplex are 4 apartamente: două la parter, cu intrare din parcarea principală, și două la etaj, cu intrare din spate.`}</p>
+      <a class="tlink" href="apartamente.html#${BSLUG[a.bloc]}" style="margin-top:26px">Toate planurile clădirii ${ICON.arrow}</a></div>
+    <div class="planBox" id="fp" role="button" tabindex="0" aria-label="Mărire plan nivel">${floorSVG(a)}<span class="zoomTag">Mărire</span></div>
+  </div></section>
+
+  <section class="sec tight"><div class="wrap">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:28px"><h2 style="font-size:clamp(26px,3vw,40px)">${a.bloc==='A'?'Blocul':'Duplexurile'} în randări</h2>${a.bloc==='A'?'':'<span class="mut">Cele două duplexuri sunt identice.</span>'}</div>
+    <div class="cards rcards" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">${R.map((r,i)=>`<button class="ph ar43" data-i="${i}" style="all:unset;cursor:zoom-in;border-radius:var(--r1);overflow:hidden;aspect-ratio:4/3;display:block"><img src="${rimg(r)}" alt="${esc(rcap(r))}" loading="lazy" style="width:100%;height:100%;object-fit:cover"></button>`).join('')}</div>
+  </div></section>
+
+  <section class="sec dark" id="vizionare"><div class="wrap g2 top">
+    <div><p class="kicker">Vizionare</p><h2>Vizitați ${esc(label(a))}</h2><p class="lead" style="margin-top:20px">Ne puteți contacta telefonic sau ne puteți trimite cererea pe WhatsApp, iar vizita la fața locului o stabilim împreună.</p><p class="lead" style="margin-top:14px;font-size:16px">${esc(CREDIT)}</p>
+      <div class="clist" style="margin-top:32px"><div><span>Telefon</span><b><a href="${telHref}" style="text-decoration:none">${esc(CONFIG.telefon)}</a></b></div><div><span>Program</span><b>${esc(CONFIG.program)}</b></div></div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:28px">${callBtns(waT,'b-white','b-line')}</div></div>
+    <div id="fwrap">${formHTML(a.id)}</div>
+  </div></section>
+
+  ${sim.length?`<section class="sec tight"><div class="wrap"><h2 style="font-size:clamp(26px,3vw,40px);margin-bottom:24px">Apartamente asemănătoare</h2>
+    <div class="frame"><table class="tbl stack"><tbody>${sim.map(x=>`<tr data-id="${x.id}"><td data-l="Apartament"><b>${esc(label(x))}</b></td><td data-l="Clădire">${bname(x.bloc)}</td><td data-l="Nivel">${nv(x)}</td><td class="num" data-l="Suprafață">${fmt(x.util)} m²</td><td class="num" data-l="Terasă">${fmt(x.extM)} m²</td>${SS?`<td data-l="Stare">${pillHTML(x)}</td>`:''}<td class="hm num"><a class="arrow" href="apartament.html#${x.id}" aria-label="${esc(label(x))}">${ICON.arrow}</a></td></tr>`).join('')}</tbody></table></div>
+    <div class="pager" style="margin-top:48px"><a href="apartament.html#${prev.id}"><span>← Anterior</span><b>${esc(label(prev))}</b></a><a href="apartament.html#${next.id}"><span>Următor →</span><b>${esc(label(next))}</b></a></div></div></section>`:''}`;
+  const z=(el,html,cap)=>{const o=()=>lightbox().open([{html,cap}]);el.onclick=o;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();o();}};};
+  z($('#pb'),cropSVG(a,60),`${label(a)} · plan`);z($('#fp'),floorSVG(a),`${bname(a.bloc)} · ${nv(a)}`);
+  $$('button[data-i]').forEach(b=>b.onclick=()=>openRenders(R,+b.dataset.i));
+  $$('.room[data-r]').forEach(b=>b.onclick=()=>openInterior(a,+b.dataset.r));
+  $$('tr[data-id]').forEach(r=>r.onclick=e=>{if(!e.target.closest('a'))location.href='apartament.html#'+r.dataset.id;});
+  const f=$('#fwrap form');formValid(f);bindForm(f,label(a)+', '+bname(a.bloc));
+  scrollTo(0,0);motion();}
+addEventListener('hashchange',render);render();
+}
+</script>
+</body>
+</html>

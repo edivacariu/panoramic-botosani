@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galerie – Panoramic Botoșani</title>
+<meta name="description" content="Randările și clipul de prezentare ale ansamblului Panoramic Botoșani.">
+<meta property="og:image" content="assets/img/renders/r01.jpg">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="icon" type="image/png" href="assets/img/favicon.png"><link rel="apple-touch-icon" href="assets/img/logo-180.png">
+<style>.gvid{display:flex;flex-wrap:wrap;gap:18px}.gvid figure{margin:0;width:min(300px,100%)}.gvid .vv{border-radius:var(--r1);overflow:hidden;background:#000;aspect-ratio:9/16}.gvid video{width:100%;height:100%;object-fit:contain;display:block}.gvid figcaption{font-size:14px;color:var(--mut);margin-top:8px}.jg{display:flex;flex-wrap:wrap;gap:14px}
+.jg figure{margin:0;flex:1 1 300px;min-width:0}
+.jg button{all:unset;display:block;cursor:zoom-in;border-radius:var(--r1);overflow:hidden;width:100%}
+.jg img{width:100%;height:auto;display:block;transition:transform 1.2s var(--ease)}.jg button:hover img{transform:scale(1.03)}
+.jg figcaption{font-size:14px;color:var(--mut);margin-top:8px}
+.jg::after{content:"";flex:999 1 0}
+</style>
+</head>
+<body>
+<main>
+  <section class="phead"><div class="wrap">
+    <nav class="crumb" aria-label="Unde ești"><a href="index.html">Acasă</a><span aria-hidden="true">/</span><span>Galerie</span></nav>
+    <div class="row"><div><h1 style="font-size:clamp(44px,6.4vw,88px)">Galerie</h1><p class="lead">Randări și fotografii reale din proiectele Panoramic. Atingeți o imagine pentru a o mări.</p></div>
+      <a class="btn b-line" href="tur-virtual.html">Tur virtual</a></div>
+  </div></section>
+  <section style="padding-bottom:clamp(72px,9vw,120px)"><div class="wrap">
+    <div role="group" aria-label="Proiect" style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:36px"><a class="btn b-ink" href="#stancesti">Panoramic Stâncești</a> <a class="btn b-line" href="#manastirea-doamnei">Panoramic Mănăstirea Doamnei</a></div>
+    <h2 id="stancesti" style="font-size:clamp(30px,3.6vw,48px);margin-bottom:20px;scroll-margin-top:110px">Panoramic Stâncești</h2>
+    <div id="fotoSec" hidden style="margin-bottom:clamp(48px,6vw,80px)"><p class="kicker">Din șantier · noiembrie 2026</p><h3 style="font-size:clamp(24px,2.4vw,32px)">Stadiul lucrărilor</h3><p class="note" style="margin-top:12px;font-size:14px;max-width:70ch" id="fnota"></p><div class="jg" id="foto" style="margin-top:28px"></div><div class="gvid" id="stClip" style="margin-top:20px"></div></div>
+    <h3 style="margin:0 0 18px">Randări</h3>
+    <div class="seg gfilter" role="group" aria-label="Filtrează imaginile" id="gf"><button data-v="all" aria-pressed="true">Toate</button><button data-v="bloc" aria-pressed="false">Blocul</button><button data-v="duplex" aria-pressed="false">Duplexuri</button><button data-v="ansamblu" aria-pressed="false">Ansamblu</button></div>
+    <div class="masonry" id="gal"></div>
+    <p class="note" style="margin-top:20px">Randările au caracter orientativ.</p>
+    <section id="manastirea-doamnei" style="margin-top:clamp(72px,9vw,130px);scroll-margin-top:110px">
+      <p class="kicker">Finalizat și locuit</p><h2 style="font-size:clamp(30px,3.6vw,48px)">Panoramic Mănăstirea Doamnei</h2>
+      <p class="lead" style="margin-top:14px">Fotografii și filmări din imobilul finalizat, alături de câteva randări din faza de proiect, marcate ca atare. <a class="tlink" href="manastirea-doamnei.html">Pagina proiectului</a></p>
+      <div class="jg" id="mdFoto" style="margin-top:36px"></div>
+      <h3 style="margin:40px 0 18px">Filmări reale</h3><div class="gvid" id="mdClip"></div>
+    </section>
+  </div></section>
+</main>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+{
+chrome('galerie');
+/* rânduri aliniate, în ordine (întâi fotografiile reale, apoi randările), fără tăierea imaginilor */
+const jg=el=>$$('img',el).forEach(im=>{const f=()=>{const r=im.naturalWidth/im.naturalHeight||1.4;im.closest('figure').style.flex=`${r} 1 ${Math.round(r*340)}px`;};im.complete?f():im.addEventListener('load',f);});
+
+let cat='all';
+function draw(){const L=RENDERS.filter(r=>cat==='all'||r[2]===cat);
+  $('#gal').innerHTML=L.map((r,i)=>`<figure><button data-i="${i}" aria-label="Mărire: ${esc(r[1])}"><img src="${rimg(r[0])}" alt="${esc(r[1])}" loading="lazy"></button><figcaption>${esc(r[1])}</figcaption></figure>`).join('');
+  $$('#gal button').forEach(b=>b.onclick=()=>openRenders(L.map(r=>r[0]),+b.dataset.i));}
+if(FOTO.length){$('#fotoSec').hidden=false;$('#fnota').textContent=FOTO_NOTA;$('#stClip').innerHTML=CLIPURI_ST.map(c=>`<figure><div class="vv"><video controls playsinline muted preload="metadata" poster="${c.poster}" src="${c.src}"></video></div><figcaption>${esc(c.t)} · ${FOTO_DATA}</figcaption></figure>`).join('');$('#foto').innerHTML=FOTO.map((f,i)=>`<figure><button data-i="${i}" aria-label="Mărire: ${esc(f[1])}"><img src="${f[0]}" alt="${esc(f[1])}" loading="lazy"></button><figcaption>${esc(f[1])} · ${FOTO_DATA}</figcaption></figure>`).join('');
+  jg($('#foto'));$$('#foto button').forEach(b=>b.onclick=()=>lightbox().open(FOTO.map(f=>({src:f[0],cap:f[1]+' · '+FOTO_DATA+', în execuție'})),+b.dataset.i));}
+$('#gf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.v;$$('#gf button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw();});
+draw();
+const fig=(L,id)=>{$(id).innerHTML=L.map(([s,c],i)=>`<figure><button data-i="${i}" aria-label="Mărire: ${esc(c)}"><img src="${s}" alt="${esc(c)}" loading="lazy"></button><figcaption>${esc(c)}</figcaption></figure>`).join('');$$(id+' button').forEach(b=>b.onclick=()=>lightbox().open(L.map(([s,c])=>({src:s,cap:c})),+b.dataset.i));};
+{const L=[...MD.foto.map(([a,c])=>[a,c,'Fotografie reală']),...MD.galerie.map(([a,c])=>[a,c,'Randare'])];
+ $('#mdFoto').innerHTML=L.map(([a,c,t],i)=>`<figure><button data-i="${i}" aria-label="Mărire: ${esc(c)}"><img src="${a}" alt="${esc(c)}" loading="lazy"></button><figcaption>${esc(c)} · ${t}</figcaption></figure>`).join('');
+ jg($('#mdFoto'));$$('#mdFoto button').forEach(b=>b.onclick=()=>lightbox().open(L.map(([a,c,t])=>({src:a,cap:c+' · '+t})),+b.dataset.i));}
+$('#mdClip').innerHTML=MD.clipuri.filter(c=>c.v).map(c=>`<figure><div class="vv"><video controls playsinline muted preload="metadata" poster="${c.poster}" src="${c.src}"></video></div><figcaption>${esc(c.t)}</figcaption></figure>`).join('');
+}
+</script>
+</body>
+</html>

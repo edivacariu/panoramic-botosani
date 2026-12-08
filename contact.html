@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact – Panoramic Botoșani</title>
+<meta name="description" content="Programați o vizionare la Panoramic Botoșani.">
+<meta property="og:image" content="assets/img/renders/r01.jpg">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="icon" type="image/png" href="assets/img/favicon.png"><link rel="apple-touch-icon" href="assets/img/logo-180.png">
+</head>
+<body>
+<main>
+  <section class="phead"><div class="wrap">
+    <nav class="crumb" aria-label="Unde ești"><a href="index.html">Acasă</a><span aria-hidden="true">/</span><span>Contact</span></nav>
+    <div class="row"><div><h1 style="font-size:clamp(44px,6.4vw,88px)">Programați o vizionare</h1><p class="lead">Ne puteți contacta telefonic sau pe WhatsApp, de luni până sâmbătă, între orele 8:00 și 18:00. Vă oferim toate detaliile, inclusiv prețurile, și stabilim vizita la fața locului.</p></div></div>
+  </div></section>
+  <section style="padding-bottom:clamp(72px,9vw,120px)"><div class="wrap g2 top">
+    <div><div class="clist" id="cl"></div>
+      <div id="mapBox" style="margin-top:36px"></div></div>
+    <div class="frame" style="padding:clamp(20px,3vw,36px)" id="fw"></div>
+  </div></section>
+</main>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+{
+chrome('contact');
+$('#cl').innerHTML=[['Telefon',`<a href="${telHref}" style="text-decoration:none">${esc(CONFIG.telefon)}</a>`],['WhatsApp',CONFIG.whatsapp?`<a href="${esc(waHref('Bună ziua, aș dori detalii despre '+CONFIG.nume+'.'))}" target="_blank" rel="noopener" style="text-decoration:none">${esc(CONFIG.telefon)}</a>`:''],['Program',esc(CONFIG.program)],['Locație',`<a href="${esc(mapsLink(CONFIG.plusCode))}" target="_blank" rel="noopener" style="text-decoration:none">${esc(CONFIG.plusCode)}</a>`],['Rețele sociale','<span style="display:inline-flex;flex-wrap:wrap;gap:6px 14px;justify-content:flex-end">'+SOCIAL.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener" style="text-decoration:none">${n}</a>`).join('')+'</span>'],['Credit ipotecar','Bancă parteneră, la cerere']].filter(x=>x[1]).map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('')+`<div style="display:flex;flex-wrap:wrap;gap:10px;border:0;padding-top:24px">${callBtns('Bună ziua, aș dori detalii despre '+CONFIG.nume+'.')}</div>`;
+$('#mapBox').innerHTML=mapBox(CONFIG.plusCode,rimg('r02'),'Ansamblul văzut de sus');
+const sel=location.hash.slice(1).toLowerCase();
+$('#fw').innerHTML='<h2 style="font-size:clamp(24px,2.6vw,32px);margin-bottom:22px">Cerere de vizionare pe WhatsApp</h2>'+formHTML(byId[sel]?sel:'');
+const f=$('#fw form');formValid(f);bindForm(f,byId[sel]?label(byId[sel]):'');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Politica de confidențialitate – Panoramic Botoșani</title>
+<meta name="description" content="Cum folosește Panoramic Botoșani datele pe care ni le transmiteți prin site, telefon sau WhatsApp.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="icon" type="image/png" href="assets/img/favicon.png"><link rel="apple-touch-icon" href="assets/img/logo-180.png">
+<style>
+.legal{max-width:760px}
+.legal h2{font-size:clamp(26px,2.8vw,36px);margin:48px 0 14px}
+.legal p,.legal li{font-size:17px;line-height:1.75;color:var(--ink2)}
+.legal ul{padding-left:20px;margin:10px 0}
+.legal li{margin:6px 0}
+</style>
+</head>
+<body>
+<main>
+  <section class="phead"><div class="wrap">
+    <nav class="crumb" aria-label="Unde ești"><a href="index.html">Acasă</a><span aria-hidden="true">/</span><span>Politica de confidențialitate</span></nav>
+    <div class="row"><div><h1 style="font-size:clamp(40px,6vw,80px)">Politica de confidențialitate</h1><p class="lead">Ultima actualizare: decembrie 2026.</p></div></div>
+  </div></section>
+
+  <section class="sec" style="padding-top:clamp(24px,3vw,40px)"><div class="wrap legal">
+    <p>Această pagină explică ce date personale primim prin acest site, prin telefon sau prin WhatsApp, de ce le folosim și ce drepturi aveți, conform Regulamentului (UE) 2016/679 (GDPR).</p>
+
+    <h2>Cine suntem</h2>
+    <p>Site-ul aparține <b id="opName">Panoramic Botoșani</b>, dezvoltatorul proiectelor Panoramic Stâncești și Panoramic Mănăstirea Doamnei. Pentru orice întrebare despre datele dumneavoastră ne puteți contacta la telefon sau pe WhatsApp, la <a id="opTel"></a>, <span id="opProg"></span>.</p>
+
+    <h2>Ce date primim</h2>
+    <ul>
+      <li><b>Prin formularul de pe site:</b> numele, numărul de telefon, apartamentul de interes, intervalul preferat și mesajul, dacă îl completați.</li>
+      <li><b>Prin telefon sau WhatsApp:</b> numărul de telefon, numele și informațiile pe care alegeți să ni le spuneți.</li>
+    </ul>
+    <p>Nu cerem și nu colectăm alte date, cum ar fi codul numeric personal sau adresa, prin acest site.</p>
+
+    <h2>Cum funcționează formularul</h2>
+    <p>Formularul nu salvează datele pe site. Când apăsați „Trimiteți pe WhatsApp”, se deschide aplicația WhatsApp, cu mesajul completat. Mesajul ajunge la noi doar dacă îl trimiteți dumneavoastră din aplicație. Transmiterea se face prin serviciul WhatsApp, operat de WhatsApp Ireland Limited (Meta), care are propria politică de confidențialitate.</p>
+
+    <h2>De ce folosim datele</h2>
+    <ul>
+      <li>pentru a răspunde solicitării dumneavoastră și a vă oferi informații despre proiecte și prețuri;</li>
+      <li>pentru a programa vizionări la fața locului;</li>
+      <li>dacă cereți, pentru a vă pune în legătură cu o bancă parteneră, în vederea unui credit ipotecar (doar cu acordul dumneavoastră).</li>
+    </ul>
+    <p>Temeiul legal este solicitarea dumneavoastră și pașii premergători unui eventual contract, precum și acordul pe care îl exprimați în formular.</p>
+
+    <h2>Cât timp păstrăm datele</h2>
+    <p>Păstrăm datele cât timp discutăm despre o posibilă achiziție și cel mult 2 ani de la ultimul contact, dacă nu se încheie un contract. Le puteți cere oricând ștergerea mai devreme.</p>
+
+    <h2>Cui transmitem datele</h2>
+    <p>Nu vindem și nu închiriem datele dumneavoastră. Le transmitem unei bănci sau unui consultant de credite doar dacă ne cereți acest lucru.</p>
+
+    <h2>Cookie-uri și servicii externe</h2>
+    <ul>
+      <li>Site-ul nu folosește cookie-uri de urmărire sau de publicitate.</li>
+      <li>Hărțile de pe site sunt afișate din OpenStreetMap. Pentru afișare, browserul dumneavoastră se conectează la serverele OpenStreetMap, care primesc adresa IP.</li>
+      <li>Linkurile către Google Maps, Waze, WhatsApp, Facebook, Instagram și TikTok deschid serviciile respective doar dacă le accesați. Acestea au propriile politici de confidențialitate.</li>
+    </ul>
+
+    <h2>Drepturile dumneavoastră</h2>
+    <p>Aveți dreptul să cereți accesul la datele dumneavoastră, corectarea sau ștergerea lor, restricționarea prelucrării și portabilitatea, să vă opuneți prelucrării și să vă retrageți oricând acordul. Pentru oricare dintre acestea, ne puteți contacta la numărul de mai sus.</p>
+    <p>Dacă considerați că drepturile v-au fost încălcate, puteți depune o plângere la Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal (ANSPDCP), www.dataprotection.ro.</p>
+  </div></section>
+</main>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+{
+chrome('confidentialitate');
+const t=$('#opTel');t.href=telHref;t.textContent=CONFIG.telefon;
+$('#opProg').textContent='de luni până sâmbătă, între orele 8:00 și 18:00';
+}
+</script>
+</body>
+</html>

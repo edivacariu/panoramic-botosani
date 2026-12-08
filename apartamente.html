@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apartamente – Panoramic Botoșani</title>
+<meta name="description" content="Apartamentele Panoramic Stâncești direct pe planurile reale: bloc P+2 cu 12 apartamente și două duplexuri cu câte 4 apartamente.">
+<meta property="og:image" content="assets/img/renders/r02.jpg">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="icon" type="image/png" href="assets/img/favicon.png"><link rel="apple-touch-icon" href="assets/img/logo-180.png">
+</head>
+<body>
+<main>
+  <section class="phead"><div class="wrap">
+    <nav class="crumb" aria-label="Unde ești"><a href="index.html">Acasă</a><span aria-hidden="true">/</span><a href="stancesti.html">Stâncești</a><span aria-hidden="true">/</span><span>Apartamente</span></nav>
+    <div class="row"><div><h1 style="font-size:clamp(44px,6.4vw,88px)">Apartamente</h1><p class="lead">Selectați clădirea pe imaginea de sus, apoi apartamentul pe planul nivelului. Fiecare apartament are o pagină proprie, cu planul și suprafețele din proiectul de arhitectură.</p></div>
+      <div class="nums" id="nums" style="border:0;min-width:min(100%,520px);grid-template-columns:repeat(3,minmax(0,1fr))"></div></div>
+  </div></section>
+
+  <section style="padding-bottom:clamp(56px,7vw,96px)"><div class="wrap">
+    <div class="tools" style="margin-bottom:18px">
+      <div class="seg" role="group" aria-label="Camere" id="fCam"><button data-v="all" aria-pressed="true">Toate</button><button data-v="2" aria-pressed="false">2 camere</button><button data-v="3" aria-pressed="false">3 camere</button></div>
+      <label class="tog" id="fDispL"><input type="checkbox" id="fDisp"> Doar disponibile</label>
+      <span class="res" id="res"></span>
+    </div>
+    <div class="frame">
+      <p class="hint">Glisați imaginea pentru a vedea toate clădirile.</p>
+      <div class="hscroll" id="aerS"><div class="aerial"><img src="assets/img/renders/r02.jpg" alt="Ansamblul văzut de sus"><svg id="aer" viewBox="0 0 1290 725" role="group" aria-label="Clădirile ansamblului"></svg></div></div>
+      <div class="fbar"><span>Selectați o clădire pentru a-i deschide planurile.</span><span>Randare orientativă</span></div>
+    </div>
+  </div></section>
+
+  <section class="white" id="planuri" style="padding:clamp(56px,7vw,96px) 0;border-block:1px solid var(--line)"><div class="wrap">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:26px">
+      <div><h2 id="pt">Bloc</h2><p class="mut" style="margin-top:10px" id="ps"></p></div>
+      <div class="tools"><div class="seg" role="group" aria-label="Clădire" id="fB"><button data-v="A" aria-pressed="true">Bloc</button><button data-v="D1" aria-pressed="false">Duplex 1</button><button data-v="D2" aria-pressed="false">Duplex 2</button></div>
+        <div class="seg" role="group" aria-label="Nivel" id="fL"></div></div>
+    </div>
+    <div class="frame"><p class="hint">Glisați planul stânga–dreapta.</p><div class="hscroll"><svg class="floor" id="floor" viewBox="20 30 1510 1200" role="group" aria-label="Planul nivelului"></svg></div>
+      <div class="fbar"><div class="legend" id="leg"><span><i style="background:var(--d)"></i>Disponibil</span><span><i style="background:var(--r)"></i>Rezervat</span><span><i style="background:var(--v)"></i>Vândut</span></div><span>Plan din proiectul de arhitectură</span></div></div>
+    <div class="frame" style="margin-top:16px"><table class="tbl stack" id="lvlT"><thead><tr><th style="padding:14px 16px">Apartament pe acest nivel</th><th class="num" style="padding:14px 16px">Camere</th><th class="num" style="padding:14px 16px">Suprafață utilă</th><th class="num" style="padding:14px 16px">Terasă</th><th style="padding:14px 16px">Extra</th><th style="padding:14px 16px" class="stTh">Stare</th><th></th></tr></thead><tbody id="lvlB"></tbody></table></div>
+  </div></section>
+
+  <section class="sec tight" id="lista"><div class="wrap">
+    <h2 style="font-size:clamp(28px,3.4vw,44px)">Lista apartamentelor</h2>
+    <p class="mut" style="margin-top:10px">Apăsați pe titlul unei coloane pentru a sorta lista.</p>
+    <div class="frame" style="margin-top:24px"><table class="tbl stack" id="tbl"><thead><tr>
+      <th><button data-k="ord">Apartament</button></th><th><button data-k="bloc">Clădire</button></th><th><button data-k="nivel">Nivel</button></th>
+      <th class="num"><button data-k="camere">Camere</button></th><th class="num"><button data-k="util">Suprafață utilă</button></th><th class="num"><button data-k="extM">Terasă</button></th>
+      <th class="stTh"><button data-k="stare">Stare</button></th><th><span style="display:block;padding:14px 16px"><span class="sr" style="position:absolute;left:-9999px">Detalii</span></span></th></tr></thead><tbody id="tb"></tbody></table></div>
+  </div></section>
+</main>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+{
+chrome('apartamente');
+const F={cam:'all',disp:false};let fb='A',lvl=0,sortK='ord',sortD='asc';
+const match=a=>(F.cam==='all'||a.camere==+F.cam)&&(!F.disp||a.stare==='disponibil');
+if(!SS){$$('.stTh').forEach(e=>e.remove());$('#fDispL').remove();$('#leg').innerHTML='<span>Selectați un apartament pentru a-i vedea planul și suprafețele.</span>';}
+$('#nums').innerHTML=(SS?[[apts.length,'locuințe'],[apts.filter(a=>a.stare==='disponibil').length,'disponibile'],[apts.filter(a=>a.stare!=='disponibil').length,'rezervate sau vândute']]:[[apts.length,'locuințe'],[3,'clădiri'],[2,'locuri de parcare / ap.']]).map(([b,s])=>`<div style="padding-top:0"><b>${b}</b><span>${s}</span></div>`).join('');
+/* vedere aeriană */
+const AER={A:[[570,215],[610,140],[930,122],[1080,160],[1100,215],[1040,290],[960,380],[800,400],[640,350],[570,330]],
+  D1:[[255,100],[495,58],[545,140],[540,160],[420,205],[345,235],[300,190],[260,130]],D2:[[490,40],[600,5],[690,10],[718,70],[700,105],[610,130],[560,110],[500,70]]};
+const AERL={A:[835,250],D1:[400,150],D2:[605,70]};
+function drawAer(){$('#aer').innerHTML=Object.keys(AER).map(b=>{const n=apts.filter(a=>a.bloc===b),d=n.filter(a=>a.stare==='disponibil').length,[x,y]=AERL[b];
+  return `<polygon class="bh${b===fb?'':''}" data-b="${b}" tabindex="0" role="button" aria-label="${bname(b)}: ${n.length} apartamente${SS?`, ${d} disponibile`:''}" points="${AER[b].map(p=>p.join(',')).join(' ')}"/>
+  <g class="bchip"><rect x="${x-108}" y="${y-36}" width="216" height="70" rx="35"/><text x="${x}" y="${y-4}">${bname(b)}</text><text class="s" x="${x}" y="${y+21}">${SS?`${n.length} ap. · ${d} disponibile`:`${n.length} apartamente`}</text></g>`;}).join('');}
+function pickB(b,scroll){fb=b;lvl=0;$$('#fB button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===fb));levels();drawFloor();if(scroll)$('#planuri').scrollIntoView();}
+$('#aer').addEventListener('click',e=>{const t=e.target.closest('[data-b]');if(t){setHash(BSLUG[t.dataset.b]);pickB(t.dataset.b,true);}});
+$('#aer').addEventListener('keydown',e=>{const t=e.target.closest('[data-b]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pickB(t.dataset.b,true);}});
+/* planuri */
+const cen=p=>{let A=0,x=0,y=0;for(let i=0;i<p.length;i++){const [x0,y0]=p[i],[x1,y1]=p[(i+1)%p.length],f=x0*y1-x1*y0;A+=f;x+=(x0+x1)*f;y+=(y0+y1)*f;}return A?[x/(3*A),y/(3*A)]:p[0];};
+function levels(){const L=levFor(fb);if(lvl>=L.length)lvl=0;
+  $('#fL').innerHTML=L.map((_,i)=>`<button data-v="${i}" aria-pressed="${i===lvl}">${fb==='A'?NIV[i]:(i?'Etaj':'Parter')}</button>`).join('');}
+function drawFloor(){const N=levFor(fb)[lvl],list=apts.filter(a=>a.bloc===fb&&a.nivel===lvl);
+  $('#pt').textContent=`${bname(fb)} · ${fb==='A'?NIV[lvl]:(lvl?'Etaj':'Parter')}`;
+  $('#ps').textContent=fb==='A'?`Bloc P+2, câte 4 apartamente pe nivel. Ap. 1 este la capătul dinspre duplexuri.${lvl===0?' Apartamentele de la parter au și curte.':''}`:`Duplex P+1. ${lvl?'Apartamentele de la etaj au intrare separată din spate, cu parcare în partea de sus a terenului.':'Apartamentele de la parter au intrare din parcarea principală.'}`;
+  $('#floor').setAttribute('viewBox',VB[fb==='A'?'A':'C']);
+  $('#floor').innerHTML=`<image href="${N.img}" width="${N.w}" height="${N.h}" style="filter:grayscale(1) contrast(1.05) brightness(1.04)"/>`+list.map(a=>{const p=N.poly[a.poz],[cx,cy]=cen(p);
+    return `<a href="apartament.html#${a.id}" aria-label="${esc(label(a))}, ${a.camere} camere, ${fmt(a.util)} metri pătrați${SS?', '+ST[a.stare]:''}"><polygon class="ftint t-${SS?a.stare:'neutru'}${match(a)?'':' dim'}" points="${p.map(x=>x.join(',')).join(' ')}"/>
+    <g class="fchip"><rect x="${cx-112}" y="${cy-46}" width="224" height="92" rx="46"/><text x="${cx}" y="${cy-4}">${esc(label(a))}</text><text class="s" x="${cx}" y="${cy+26}">${!SS||a.stare==='disponibil'?`${a.camere} cam. · ${fmt(a.util)} m²`:ST[a.stare]}</text></g></a>`;}).join('');
+  $('#lvlB').innerHTML=list.slice().sort((x,y)=>x.i-y.i).map(a=>`<tr data-id="${a.id}"><td data-l="Apartament"><b>${esc(label(a))}</b></td><td class="num" data-l="Camere">${a.camere}</td><td class="num" data-l="Suprafață utilă">${fmt(a.util)} m²</td><td class="num" data-l="Terasă">${fmt(a.extM)} m²</td><td data-l="Extra">${a.curte?curteTxt(a)+' · ':''}${PARCARE}</td>${SS?`<td data-l="Stare">${pillHTML(a)}</td>`:''}<td class="hm num"><a class="arrow" href="apartament.html#${a.id}" aria-label="${esc(label(a))}">${ICON.arrow}</a></td></tr>`).join('');}
+$('#lvlB').addEventListener('click',e=>{if(e.target.closest('a'))return;const r=e.target.closest('tr[data-id]');if(r)location.href='apartament.html#'+r.dataset.id;});
+$('#fB').addEventListener('click',e=>{const b=e.target.closest('button');if(b){setHash(BSLUG[b.dataset.v]);pickB(b.dataset.v);}});
+$('#fL').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lvl=+b.dataset.v;$$('#fL button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawFloor();});
+/* filtre + tabel */
+$('#fCam').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;F.cam=b.dataset.v;$$('#fCam button').forEach(x=>x.setAttribute('aria-pressed',x===b));apply();});
+if($('#fDisp'))$('#fDisp').addEventListener('change',e=>{F.disp=e.target.checked;apply();});
+const cmp=(a,b)=>{const x=a[sortK],y=b[sortK];return typeof x==='string'?x.localeCompare(y,'ro'):x-y;};
+function apply(){const L=apts.filter(match);$('#res').textContent=`${L.length} ${L.length===1?'locuință':'locuințe'}`;drawAer();drawFloor();
+  const rows=L.slice().sort((a,b)=>sortD==='asc'?cmp(a,b):cmp(b,a));
+  $('#tb').innerHTML=rows.length?rows.map(a=>`<tr data-id="${a.id}"><td data-l="Apartament"><b>${esc(label(a))}</b></td><td data-l="Clădire">${bname(a.bloc)}</td><td data-l="Nivel">${nv(a)}</td>
+    <td class="num" data-l="Camere">${a.camere}</td><td class="num" data-l="Suprafață utilă">${fmt(a.util)} m²</td><td class="num" data-l="Terasă">${fmt(a.extM)} m²</td>
+    ${SS?`<td data-l="Stare">${pillHTML(a)}</td>`:''}<td class="hm num" data-l=""><a class="arrow" href="apartament.html#${a.id}" aria-label="${esc(label(a))}">${ICON.arrow}</a></td></tr>`).join('')
+    :`<tr><td colspan="8" style="text-align:center;padding:40px;color:var(--mut)">Nicio locuință nu se potrivește filtrelor.</td></tr>`;}
+$('#tbl thead').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;sortD=(sortK===k&&sortD==='asc')?'desc':'asc';sortK=k;
+  $$('#tbl thead button').forEach(x=>x.removeAttribute('data-dir'));b.dataset.dir=sortD;apply();});
+$('#tb').addEventListener('click',e=>{if(e.target.closest('a'))return;const r=e.target.closest('tr[data-id]');if(r)location.href='apartament.html#'+r.dataset.id;});
+const h0=location.hash.slice(1),h=h0==='bloc-a'?'bloc':h0;if(SLUGB[h]){fb=SLUGB[h];$$('#fB button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===fb));}
+levels();apply();
+if(SLUGB[h])setTimeout(()=>$('#planuri').scrollIntoView(),60);
+{const s=$('#aerS');if(s.scrollWidth>s.clientWidth)s.scrollLeft=(s.scrollWidth-s.clientWidth)*.5;}
+}
+</script>
+</body>
+</html>

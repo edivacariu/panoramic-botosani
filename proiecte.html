@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proiecte – Panoramic Botoșani</title>
+<meta name="description" content="Proiectele Panoramic din Botoșani: Panoramic Stâncești și Panoramic Mănăstirea Doamnei.">
+<meta property="og:image" content="assets/img/renders/r01.jpg">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="icon" type="image/png" href="assets/img/favicon.png"><link rel="apple-touch-icon" href="assets/img/logo-180.png">
+</head>
+<body>
+<main>
+  <section class="phead"><div class="wrap">
+    <nav class="crumb" aria-label="Unde ești"><a href="index.html">Acasă</a><span aria-hidden="true">/</span><span>Proiecte</span></nav>
+    <div class="row"><div><h1 style="font-size:clamp(44px,6.4vw,88px)">Proiectele Panoramic</h1><p class="lead">Două proiecte lângă Botoșani: unul finalizat și locuit, celălalt acum în vânzare.</p><p class="lead" style="margin-top:14px" id="firma"></p></div></div>
+  </div></section>
+  <section style="padding-bottom:clamp(72px,9vw,120px)"><div class="wrap" id="pl" style="display:grid;gap:clamp(56px,7vw,110px)"></div></section>
+</main>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+{
+chrome('proiecte');$('#firma').textContent=FIRMA;
+$('#pl').innerHTML=PROIECTE.map((p,i)=>`<article class="g2" id="${p.id}">
+  <div style="${i%2?'order:2':''}">${p.img?`<a class="ph ar43" href="${p.link}"><img src="${p.img}" alt="${esc(p.nume)}" loading="lazy">${p.imgNota?`<span class="rtag">${esc(p.imgNota)}</span>`:`<span class="rtag">Fotografie reală</span>`}</a>`:mapBox(p.plusCode,'assets/img/renders/r02.jpg','Hartă')}</div>
+  <div><span class="pill ${p.id==='stancesti'?'p-disponibil':''}" style="margin-bottom:18px">${esc(p.stare)}</span><h2>${esc(p.nume)}</h2><p class="lead" style="margin-top:18px">${esc(p.text)}</p><p class="mut" style="margin-top:12px;font-size:15px">${esc(p.perioadaTxt||"")}</p>
+    <div class="specs" style="margin-top:26px"><div style="grid-column:1/-1"><span>Locație</span><b><a href="${esc(mapsLink(p.plusCode))}" target="_blank" rel="noopener">${esc(p.plusCode)}</a></b></div></div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:28px">${p.link?`<a class="btn b-ink" href="${p.link}">Descoperă proiectul <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>`:''}<a class="btn b-line" href="${esc(mapsLink(p.plusCode))}" target="_blank" rel="noopener">Google Maps</a></div></div>
+</article>`).join('');
+}
+</script>
+</body>
+</html>
